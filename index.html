@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1a4331">
-<meta name="description" content="Ekspedisi Kompas Emas — Media Pembelajaran Petualangan Interaktif Matematika SMA: Faktorial, Aturan Pengisian Tempat, Permutasi, dan Kombinasi.">
+<meta name="description" content="Ekspedisi Kompas Emas — Media Pembelajaran Petualangan Per-Pos Matematika SMA: Faktorial, Aturan Pengisian Tempat, Permutasi, dan Kombinasi.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4331'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23d4a24c' stroke-width='2.5'/%3E%3Cpolygon points='32,12 37,32 32,29 27,32' fill='%23d4a24c'/%3E%3Cpolygon points='32,52 37,32 32,35 27,32' fill='%23f3ede0'/%3E%3C/svg%3E">
-<title>Ekspedisi Kompas Emas — Peluang: Kaidah Pencacahan</title>
+<title>Ekspedisi Kompas Emas — Petualangan Per-Pos Peluang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -58,16 +58,15 @@ button{cursor:pointer}
 #cover{
   position:fixed;inset:0;z-index:110;
   display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto;
-  background:
-    radial-gradient(circle at 50% 28%, #245740 0%, #153628 62%, #0c2118 100%);
+  background:radial-gradient(circle at 50% 28%, #245740 0%, #153628 62%, #0c2118 100%);
   transition:opacity .55s ease, visibility .55s ease;
 }
 #cover.gone{opacity:0;visibility:hidden;pointer-events:none}
 .atlas-cover{
-  width:min(590px,100%);
+  width:min(600px,100%);
   background:var(--card);
   border-radius:12px;
-  padding:32px 28px 24px;
+  padding:30px 28px 24px;
   box-shadow:0 28px 72px rgba(0,0,0,.52), 0 0 0 1px rgba(212,162,76,.35);
   border-top:6px solid var(--brass);
   position:relative;overflow:hidden;text-align:center;
@@ -76,7 +75,7 @@ button{cursor:pointer}
   content:'';position:absolute;inset:10px;border:1px solid rgba(169,117,36,.28);
   border-radius:7px;pointer-events:none;
 }
-.compass-wrap{width:92px;height:92px;margin:0 auto 12px;position:relative}
+.compass-wrap{width:88px;height:88px;margin:0 auto 12px}
 .compass-wrap svg{width:100%;height:100%}
 .compass-needle{transform-origin:50px 50px;animation:needleSway 5.5s ease-in-out infinite}
 @keyframes needleSway{
@@ -89,18 +88,18 @@ button{cursor:pointer}
   color:var(--brass);text-transform:uppercase;margin-bottom:8px;
 }
 .cover-title{
-  font-family:var(--serif);font-size:clamp(25px,4.8vw,36px);font-weight:700;
+  font-family:var(--serif);font-size:clamp(25px,4.8vw,35px);font-weight:700;
   color:var(--forest);line-height:1.15;letter-spacing:-.01em;
 }
-.cover-sub{font-size:13.8px;color:var(--ink2);max-width:460px;margin:10px auto 16px}
-.cover-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.cover-sub{font-size:13.8px;color:var(--ink2);max-width:470px;margin:10px auto 16px}
+.cover-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .cover-pills span{
   font-family:var(--mono);font-size:11px;color:var(--forest);
   background:var(--paper2);border:1px solid var(--line);border-radius:4px;padding:4px 9px;
 }
 .cover-note{
   background:var(--paper);border:1px dashed var(--line2);border-radius:8px;
-  padding:11px 14px;margin:0 auto 18px;max-width:460px;text-align:left;
+  padding:11px 14px;margin:0 auto 16px;max-width:470px;text-align:left;
   font-size:12.5px;color:var(--ink2);line-height:1.5;
 }
 .cover-note b{color:var(--forest)}
@@ -136,8 +135,6 @@ button{cursor:pointer}
 .btn-forest:hover:not(:disabled){background:var(--forest2)}
 .btn-brass{background:var(--brass);color:#fff}
 .btn-brass:hover:not(:disabled){background:var(--brass2)}
-.btn-wax{background:var(--wax);color:#fff}
-.btn-wax:hover:not(:disabled){background:var(--wax2)}
 .btn-outline{background:#fff;border-color:var(--line2);color:var(--ink)}
 .btn-outline:hover:not(:disabled){border-color:var(--forest);background:var(--paper)}
 .btn-link{background:none;border:none;color:var(--ink2);font-size:12.5px;font-weight:500;padding:5px 10px;text-decoration:underline;text-underline-offset:3px}
@@ -151,7 +148,7 @@ header.topbar{
   border-bottom:1.5px solid var(--line);
 }
 .top-inner{
-  width:min(880px,100%);margin:0 auto;padding:10px 16px;
+  width:min(900px,100%);margin:0 auto;padding:10px 16px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
 .brand{display:flex;align-items:center;gap:10px;background:none;border:none;text-align:left;padding:0}
@@ -161,11 +158,11 @@ header.topbar{
 
 .steps{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .step-btn{
-  padding:6px 10px;border-radius:6px;border:1px solid transparent;
-  background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;
-  display:inline-flex;align-items:center;gap:5px;transition:all .15s;
+  padding:6px 9px;border-radius:6px;border:1px solid transparent;
+  background:transparent;color:var(--muted);font-size:12px;font-weight:600;
+  display:inline-flex;align-items:center;gap:4px;transition:all .15s;
 }
-.step-btn .sn{font-family:var(--mono);font-size:11px;opacity:.75}
+.step-btn .sn{font-family:var(--mono);font-size:10.5px;opacity:.75}
 .step-btn:hover:not(:disabled){color:var(--forest);background:var(--paper2)}
 .step-btn.active{background:var(--forest);color:#fff}
 .step-btn.done:not(.active){color:var(--brass)}
@@ -180,20 +177,21 @@ header.topbar{
 .tool-btn.on{background:var(--forest);border-color:var(--forest);color:#fff}
 .tool-btn.brass-on{background:var(--brass);border-color:var(--brass);color:#fff}
 
-/* ================= EXPEDITION TRAIL MAP STRIP ================= */
-.trail-wrap{
-  width:min(840px,100%);margin:16px auto 0;padding:0 16px;
-}
+/* ================= SEQUENTIAL POS TRAIL MAP ================= */
+.trail-wrap{width:min(860px,100%);margin:16px auto 0;padding:0 16px}
 .trail-card{
   background:var(--card);border:1px solid var(--line);border-radius:10px;
-  padding:10px 14px;box-shadow:0 4px 16px rgba(26,67,49,.045);
+  padding:11px 14px;box-shadow:0 4px 16px rgba(26,67,49,.045);
 }
+.trail-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;
+}
+.trail-lbl{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--forest);text-transform:uppercase}
+.trail-stat{font-family:var(--mono);font-size:11px;color:var(--brass);font-weight:600}
 .trail-card svg{width:100%;height:auto;display:block}
 
 /* ================= MAIN WRAP ================= */
-main.wrap{
-  width:min(840px,100%);margin:0 auto;padding:16px 16px 72px;
-}
+main.wrap{width:min(860px,100%);margin:0 auto;padding:16px 16px 72px}
 .screen{display:none;animation:fadeUp .28s ease}
 .screen.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -207,24 +205,47 @@ main.wrap{
 }
 @media(max-width:560px){.sheet{padding:20px 16px}}
 .kicker{
-  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;
   text-transform:uppercase;color:var(--brass);margin-bottom:6px;
 }
 .page-h1{
   font-family:var(--serif);font-size:clamp(22px,4vw,29px);font-weight:700;
   color:var(--forest);line-height:1.25;margin-bottom:8px;
 }
-.lead{font-size:14.5px;color:var(--ink2);margin-bottom:20px}
+.lead{font-size:14.5px;color:var(--ink2);margin-bottom:18px}
 
-/* ================= EXPLORER GUIDE DIALOGUE ================= */
+/* ================= POS SUB-STEP SWITCH (MATERI vs TANTANGAN) ================= */
+.pos-switch{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:6px;
+  margin-bottom:20px;
+}
+@media(max-width:480px){.pos-switch{grid-template-columns:1fr}}
+.ps-btn{
+  padding:10px 14px;border-radius:7px;border:1px solid transparent;
+  background:transparent;font-size:13.5px;font-weight:600;color:var(--ink2);
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;
+}
+.ps-btn:hover{color:var(--forest)}
+.ps-btn.active{background:var(--forest);color:#fff;box-shadow:0 3px 10px rgba(26,67,49,.18)}
+.ps-badge{
+  font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:99px;
+  background:rgba(26,67,49,.1);color:var(--forest);
+}
+.ps-btn.active .ps-badge{background:rgba(255,255,255,.22);color:#fff}
+
+.pos-pane{display:none}
+.pos-pane.active{display:block;animation:fadeUp .22s ease}
+
+/* ================= EXPLORER GUIDE BOX ================= */
 .guide-box{
   display:flex;gap:14px;align-items:center;
   background:var(--paper);border:1.5px solid var(--line2);border-left:4px solid var(--forest);
-  border-radius:9px;padding:13px 15px;margin:14px 0 20px;
+  border-radius:9px;padding:13px 15px;margin:14px 0 18px;
 }
 .guide-box.brass{border-left-color:var(--brass)}
 .guide-av{
-  width:58px;height:58px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;overflow:hidden;
   border:2px solid var(--forest);background:#fff;
 }
 .guide-who{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);margin-bottom:2px}
@@ -247,20 +268,7 @@ main.wrap{
 .obj-item.checked .obj-box{background:var(--forest);border-color:var(--forest);color:#fff}
 .obj-text{font-size:14px;color:var(--ink);flex:1}
 
-/* ================= MATERI & 3 EXPEDITION SIMULATORS ================= */
-.tab-bar{
-  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;
-  border-bottom:1.5px solid var(--line);padding-bottom:10px;
-}
-.tab-btn{
-  padding:8px 14px;border-radius:7px;font-size:13px;font-weight:600;
-  background:transparent;border:1px solid transparent;color:var(--ink2);transition:all .15s;
-}
-.tab-btn:hover{background:var(--paper2);color:var(--forest)}
-.tab-btn.active{background:var(--forest);color:#fff}
-.tab-panel{display:none}
-.tab-panel.active{display:block}
-
+/* ================= THEORY & SIMULATORS ================= */
 .theory h3{font-family:var(--serif);font-size:18px;color:var(--forest);margin:14px 0 7px}
 .theory h3:first-child{margin-top:0}
 .theory p{font-size:14.5px;color:var(--ink2);margin-bottom:10px}
@@ -306,12 +314,9 @@ main.wrap{
 .chip-btn.active{background:var(--forest);border-color:var(--forest);color:#fff}
 .fact-out{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--forest);width:100%;margin-top:6px}
 
-/* PERMUTATION VS COMBINATION COMPARATOR */
 .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 @media(max-width:620px){.pc-grid{grid-template-columns:1fr}}
-.pc-box{
-  background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:12px;
-}
+.pc-box{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:12px}
 .pc-box.perm{border-top:3.5px solid var(--wax)}
 .pc-box.comb{border-top:3.5px solid var(--forest)}
 .pc-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
@@ -342,50 +347,15 @@ main.wrap{
 }
 .ex-steps li small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--brass);text-transform:uppercase;margin-bottom:2px}
 
-/* ================= RELIC TRACKER + EXPEDITION QUIZ ================= */
-.relic-bar{
-  background:var(--paper);border:1px solid var(--line2);border-radius:9px;
-  padding:12px 14px;margin-bottom:18px;
-}
-.rb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
-.rb-title{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--forest);text-transform:uppercase}
-.rb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media(max-width:600px){.rb-grid{grid-template-columns:1fr}}
-.relic-card{
-  background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 10px;
-  display:flex;align-items:center;gap:10px;transition:all .2s;
-}
-.relic-card.found{background:var(--brasssoft);border-color:var(--brass)}
-.rc-ico{width:34px;height:34px;border-radius:7px;flex-shrink:0;background:var(--paper2);display:grid;place-items:center}
-.relic-card.found .rc-ico{background:var(--forest)}
-.rc-name{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.2}
-.rc-sub{font-size:11px;color:var(--muted)}
-.rc-stat{margin-left:auto;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted)}
-.relic-card.found .rc-stat{color:var(--brass)}
-
-/* RELIC DISCOVERY INTERLUDE */
-.relic-overlay{
-  position:fixed;inset:0;z-index:140;background:rgba(12,33,24,.76);backdrop-filter:blur(5px);
-  display:none;align-items:center;justify-content:center;padding:18px;
-}
-.relic-overlay.open{display:flex}
-.relic-modal{
-  width:min(450px,100%);background:var(--card);border:2px solid var(--brass);border-radius:11px;
-  padding:26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:fadeUp .24s ease;
-}
-.rm-kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--brass);margin-bottom:8px}
-.rm-title{font-family:var(--serif);font-size:22px;color:var(--forest);margin-bottom:8px}
-.rm-desc{font-size:14px;color:var(--ink2);margin-bottom:18px;line-height:1.6}
-
-/* QUIZ ELEMENTS */
+/* ================= POS QUIZ ELEMENTS ================= */
 .q-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .q-meta{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--brass);letter-spacing:.08em;text-transform:uppercase}
 .q-score{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--forest)}
 .prog-track{height:6px;border-radius:99px;background:var(--paper2);overflow:hidden;margin-bottom:12px}
 .prog-fill{height:100%;background:var(--forest);width:0;transition:width .35s ease}
-.q-dots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.q-dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .q-dot{
-  width:28px;height:28px;border-radius:6px;font-family:var(--mono);font-size:11.5px;font-weight:600;
+  width:32px;height:30px;border-radius:6px;font-family:var(--mono);font-size:12px;font-weight:600;
   border:1px solid var(--line2);background:#fff;color:var(--muted);display:grid;place-items:center;
 }
 .q-dot.cur{border-color:var(--forest);background:var(--forest);color:#fff}
@@ -404,7 +374,6 @@ main.wrap{
 }
 .hint-panel.show{display:block}
 
-/* SCRATCHPAD */
 .scratch-wrap{
   display:none;margin-bottom:14px;background:#fff;border:1.5px solid var(--line2);
   border-radius:8px;padding:10px;
@@ -413,8 +382,8 @@ main.wrap{
 .scratch-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .scratch-bar span{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--forest);text-transform:uppercase}
 .scratch-tools{display:flex;gap:6px;flex-wrap:wrap}
-#scratchCanvas{
-  width:100%;height:175px;display:block;border-radius:6px;border:1px solid var(--line);
+.scratch-canvas{
+  width:100%;height:170px;display:block;border-radius:6px;border:1px solid var(--line);
   background:repeating-linear-gradient(0deg, transparent 0 24px, rgba(26,67,49,.07) 24px 25px), #fffdf8;
   touch-action:none;cursor:crosshair;
 }
@@ -453,6 +422,27 @@ main.wrap{
 .q-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .kbd-line{font-family:var(--mono);font-size:11px;color:var(--muted)}
 
+.pos-cleared-banner{
+  padding:20px;border-radius:10px;text-align:center;
+  background:var(--brasssoft);border:1.5px solid var(--brass);margin-bottom:16px;
+}
+.pos-cleared-banner h3{font-family:var(--serif);font-size:21px;color:var(--forest);margin:8px 0 6px}
+.pos-cleared-banner p{font-size:13.8px;color:var(--ink2);max-width:480px;margin:0 auto 14px}
+
+/* RELIC UNLOCK INTERLUDE */
+.relic-overlay{
+  position:fixed;inset:0;z-index:140;background:rgba(12,33,24,.76);backdrop-filter:blur(5px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.relic-overlay.open{display:flex}
+.relic-modal{
+  width:min(450px,100%);background:var(--card);border:2px solid var(--brass);border-radius:11px;
+  padding:26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:fadeUp .24s ease;
+}
+.rm-kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--brass);margin-bottom:8px}
+.rm-title{font-family:var(--serif);font-size:22px;color:var(--forest);margin-bottom:8px}
+.rm-desc{font-size:14px;color:var(--ink2);margin-bottom:18px;line-height:1.6}
+
 /* ================= REFLECTION & FINALE ================= */
 .rq{padding:15px;border-radius:8px;background:#fff;border:1px solid var(--line);margin-bottom:12px}
 .rq h4{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px}
@@ -481,7 +471,7 @@ main.wrap{
 .wax-stamp{
   display:inline-block;padding:6px 18px;border:2.5px solid var(--wax);border-radius:999px;
   color:var(--wax);background:var(--waxsoft);font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.2em;
-  margin-bottom:12px;animation:fadeUp .35s ease;
+  margin-bottom:12px;
 }
 .rank-title{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--forest)}
 .rank-who{font-family:var(--mono);font-size:12px;color:var(--muted);margin:4px 0 10px}
@@ -514,14 +504,14 @@ main.wrap{
 </head>
 <body class="cover-open">
 
-<!-- RELIC UNLOCK INTERLUDE -->
+<!-- RELIC UNLOCK MODAL (BETWEEN POS) -->
 <div class="relic-overlay" id="relicModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
   <div class="relic-modal">
-    <div class="rm-kicker" id="rmKicker">RELIK KUNO DITEMUKAN</div>
+    <div class="rm-kicker" id="rmKicker">POS SELESAI · RELIK DITEMUKAN</div>
     <div id="rmArt" style="width:66px;height:66px;margin:0 auto 12px"></div>
-    <h3 class="rm-title" id="rmTitle">Kompas Akar Rimba</h3>
+    <h3 class="rm-title" id="rmTitle">Kompas Pencacahan</h3>
     <p class="rm-desc" id="rmDesc"></p>
-    <button class="btn btn-forest" type="button" id="rmCloseBtn">Lanjutkan Ekspedisi &rarr;</button>
+    <button class="btn btn-forest" type="button" id="rmNextBtn">Lanjut ke Pos Berikutnya &rarr;</button>
   </div>
 </div>
 
@@ -530,7 +520,7 @@ main.wrap{
 <!-- ================= COVER PAGE ================= -->
 <section id="cover" aria-label="Sampul Jurnal Ekspedisi">
   <div class="atlas-cover">
-    <div class="cover-eyebrow">JURNAL EKSPEDISI 1934 · MATEMATIKA PELUANG I</div>
+    <div class="cover-eyebrow">EKSPEDISI PER-POS · MATEMATIKA PELUANG I</div>
     <div class="compass-wrap" aria-hidden="true">
       <svg viewBox="0 0 100 100">
         <circle cx="50" cy="50" r="46" fill="#1a4331" stroke="#c68f32" stroke-width="2.5"/>
@@ -548,16 +538,17 @@ main.wrap{
     </div>
     <h1 class="cover-title">Ekspedisi Kompas Emas</h1>
     <p class="cover-sub">
-      Jelajahi Candi Akar Rimba dan buka tiga kunci batu kuno dengan menguasai <b>Faktorial, Aturan Pengisian Tempat, Permutasi, dan Kombinasi</b>.
+      Taklukkan perjalanan <b>beruntun dari Pos ke Pos</b>: pelajari materi, coba alat simulasi, dan selesaikan tantangan tiap Pos untuk membuka gerbang menuju Ruang Harta!
     </p>
     <div class="cover-pills">
-      <span>Faktorial (n!)</span>
-      <span>Aturan Pengisian Tempat</span>
-      <span>Permutasi</span>
-      <span>Kombinasi</span>
+      <span>Pos 0 · Kamp Dasar</span>
+      <span>Pos 1 · Faktorial &amp; Slot</span>
+      <span>Pos 2 · Permutasi</span>
+      <span>Pos 3 · Kombinasi</span>
+      <span>Pos 4–5 · Refleksi &amp; Harta</span>
     </div>
     <div class="cover-note">
-      <b>Pesan Kepala Ekspedisi:</b> Peta menuju Ruang Harta terbagi ke tiga zona. Siapkan catatanmu di Kamp Dasar, uji tiga alat kartografi interaktif, lalu kumpulkan ketiga relik kuno!
+      <b>Aturan Ekspedisi Per-Pos:</b> Setiap Pos berisi materi, simulasi, dan 4 tantangan kunci. Selesaikan tantangan di Pos saat ini untuk meraih <b>Relik</b> dan membuka kunci Pos berikutnya!
     </div>
     <div class="cover-form">
       <div class="fld">
@@ -570,14 +561,14 @@ main.wrap{
       </div>
     </div>
     <div class="cover-actions">
-      <button class="btn btn-forest" id="enterBtn" type="button" style="width:100%">Mulai Ekspedisi &rarr;</button>
-      <button class="btn-link" id="teacherStartBtn" type="button">Masuk Mode Tinjau Guru (buka semua pos)</button>
+      <button class="btn btn-forest" id="enterBtn" type="button" style="width:100%">Berangkat ke Kamp Dasar &rarr;</button>
+      <button class="btn-link" id="teacherStartBtn" type="button">Masuk Mode Tinjau Guru (buka kunci seluruh pos)</button>
     </div>
-    <div class="cover-foot">“Setiap jalur bercabang selalu bisa dihitung — dan setiap kunci batu pasti tunduk pada logika.”</div>
+    <div class="cover-foot">“Satu pos tuntas, satu relik terbuka — hingga pintu Ruang Harta terbuka di hadapanmu.”</div>
   </div>
 </section>
 
-<!-- ================= TOP NAVIGATION ================= -->
+<!-- ================= TOPBAR ================= -->
 <header class="topbar">
   <div class="top-inner">
     <button class="brand" id="homeBtn" type="button" title="Kembali ke Sampul">
@@ -589,11 +580,11 @@ main.wrap{
       </svg>
       <div>
         <div class="brand-t1">Kompas Emas</div>
-        <div class="brand-t2" id="whoMini">Peluang · Pencacahan</div>
+        <div class="brand-t2" id="whoMini">Ekspedisi Per-Pos</div>
       </div>
     </button>
 
-    <nav class="steps" id="stepNav" aria-label="Pos Ekspedisi"></nav>
+    <nav class="steps" id="stepNav" aria-label="Navigasi Per-Pos"></nav>
 
     <div class="top-tools">
       <button class="tool-btn" id="teacherBtn" type="button" aria-pressed="false">Tinjau Guru</button>
@@ -602,28 +593,32 @@ main.wrap{
   </div>
 </header>
 
-<!-- CLEAN EXPEDITION TRAIL MAP -->
+<!-- INTERACTIVE 6-POS EXPEDITION MAP -->
 <div class="trail-wrap">
-  <div class="trail-card" aria-label="Peta Progres Ekspedisi">
-    <svg id="trailSvg" viewBox="0 0 800 66"></svg>
+  <div class="trail-card" aria-label="Peta Pos Ekspedisi">
+    <div class="trail-head">
+      <span class="trail-lbl">Peta Jalur Per-Pos · Candi Akar Rimba</span>
+      <span class="trail-stat" id="trailStat">Relik: 0 / 3 · Soal: 0 / 12</span>
+    </div>
+    <svg id="trailSvg" viewBox="0 0 820 74"></svg>
   </div>
 </div>
 
-<!-- ================= MAIN PAGES ================= -->
+<!-- ================= 6 SEQUENTIAL POS SCREENS ================= -->
 <main class="wrap">
 
-  <!-- SCREEN 0: KAMP DASAR (TUJUAN PEMBELAJARAN) -->
-  <section class="screen" id="scr0">
+  <!-- POS 0: KAMP DASAR (TUJUAN PEMBELAJARAN) -->
+  <section class="screen" id="pos0">
     <div class="sheet">
-      <div class="kicker">Pos I · Kamp Dasar</div>
-      <h1 class="page-h1">Tujuan Ekspedisi Pembelajaran</h1>
-      <p class="lead">Tandai kelima target penguasaan Materi Peluang (Kaidah Pencacahan) sebelum melangkah masuk ke Hutan Rimba.</p>
+      <div class="kicker">Pos 0 · Kamp Dasar</div>
+      <h1 class="page-h1">Pengarahan &amp; Tujuan Ekspedisi</h1>
+      <p class="lead">Sebelum memasuki Pos 1, tandai target pembelajaran berikut agar peta ekspedisimu siap digunakan.</p>
 
       <div class="guide-box">
         <div class="guide-av" id="avGuide0"></div>
         <div>
-          <div class="guide-who">Dr. Raka · Kepala Kartografi Ekspedisi</div>
-          <div class="guide-tx">“Selamat datang di Kamp Dasar! Kunci membuka Candi Akar Rimba cuma satu: bedakan kapan urutan itu penting (<b>Permutasi</b>) dan kapan urutan tidak penting (<b>Kombinasi</b>). Ayo cek targetmu dulu.”</div>
+          <div class="guide-who">Dr. Raka · Kepala Ekspedisi</div>
+          <div class="guide-tx">“Perjalanan ini berjalan <b>per Pos</b>: di tiap Pos kamu akan mempelajari materi singkat, mencoba alat simulasi, lalu menyelesaikan 4 tantangan untuk membuka kunci Pos berikutnya!”</div>
         </div>
       </div>
 
@@ -631,42 +626,40 @@ main.wrap{
 
       <div class="actions-bar">
         <span style="font-family:var(--mono);font-size:12px;color:var(--muted)" id="objCount">0 dari 5 ditandai</span>
-        <button class="btn btn-forest" type="button" data-go="1">Masuk Hutan Rimba (Materi) &rarr;</button>
+        <button class="btn btn-forest" type="button" id="unlockPos1Btn">Buka Gerbang Pos 1 (Faktorial &amp; Slot) &rarr;</button>
       </div>
     </div>
   </section>
 
-  <!-- SCREEN 1: HUTAN RIMBA (MATERI + 3 ALAT SIMULASI) -->
-  <section class="screen" id="scr1">
+  <!-- POS 1: LEMBAH FAKTORIAL & ATURAN PENGISIAN TEMPAT -->
+  <section class="screen" id="pos1">
     <div class="sheet">
-      <div class="kicker">Pos II · Catatan Kartografer</div>
-      <h1 class="page-h1">Materi &amp; Alat Ekspedisi Interaktif</h1>
-      <p class="lead">Pelajari tiga bab inti Kaidah Pencacahan lengkap dengan simulasi visual dan pembahasan contoh bertahap.</p>
+      <div class="kicker">Pos 1 dari 3 · Lembah Faktorial &amp; Rute</div>
+      <h1 class="page-h1">Faktorial &amp; Aturan Pengisian Tempat</h1>
+      <p class="lead">Pelajari materi &amp; simulasi di pos ini, lalu selesaikan 4 tantangan Pos 1 untuk meraih <b>Relik Kompas Pencacahan</b> dan membuka <b>Pos 2</b>.</p>
 
-      <div class="tab-bar" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="0">1. Faktorial &amp; Filling Slots</button>
-        <button class="tab-btn" type="button" data-tab="1">2. Permutasi</button>
-        <button class="tab-btn" type="button" data-tab="2">3. Kombinasi</button>
+      <div class="pos-switch" role="tablist">
+        <button class="ps-btn active" type="button" data-ps="1-m">1. Materi &amp; Simulasi Pos 1</button>
+        <button class="ps-btn" type="button" data-ps="1-q">2. Tantangan Pos 1 <span class="ps-badge" id="p1Badge">0/4</span></button>
       </div>
 
-      <!-- TAB 0: FAKTORIAL & ATURAN PENGISIAN TEMPAT -->
-      <div class="tab-panel active" id="tab0">
+      <div class="pos-pane active" id="pane-1-m">
         <div class="theory">
           <h3>Faktorial (n!) dan Aturan Pengisian Tempat</h3>
-          <p><b>Faktorial</b> bilangan asli <b>n</b> (ditulis <b>n!</b>) adalah hasil perkalian semua bilangan bulat positif dari 1 sampai n, dengan kesepakatan khusus <b>0! = 1</b>.</p>
+          <p><b>Faktorial</b> bilangan asli <b>n</b> (ditulis <b>n!</b>) adalah hasil perkalian semua bilangan bulat positif dari 1 sampai n, dengan kesepakatan <b>0! = 1</b>.</p>
           <div class="formula-box">
             <b>Faktorial:</b> n! = n × (n − 1) × (n − 2) × … × 2 × 1  ·  0! = 1<br>
             <b>Aturan Perkalian:</b> Tahap berurutan (dan) &rarr; k₁ × k₂ × k₃ × …<br>
             <b>Aturan Penjumlahan:</b> Pilihan saling lepas (atau) &rarr; k₁ + k₂ + …
           </div>
           <ul>
-            <li><b>Aturan Pengisian Tempat (Filling Slots):</b> Cocok untuk menyusun kode sandi, nomor kendaraan, atau rute perjalanan bertahap. Perhatikan syarat <i>boleh berulang</i> vs <i>tidak boleh berulang (berbeda)</i>!</li>
+            <li><b>Aturan Pengisian Tempat (Filling Slots):</b> Dipakai saat menyusun rute bertahap, kode sandi, atau bilangan dengan syarat khusus (misalnya <i>angka berbeda</i> atau <i>genap/ganjil</i>).</li>
           </ul>
         </div>
 
         <div class="tool-card">
           <div class="tool-head">
-            <div class="tool-title">Alat 1 · Pemeta Cabang Rute &amp; Eksplorasi Faktorial</div>
+            <div class="tool-title">Alat Pos 1 · Pemeta Cabang Rute &amp; Faktorial</div>
             <span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--brass)" id="routeTotalLabel">Total: 2 × 3 × 2 = 12 rute</span>
           </div>
           <div class="ctrl-grid">
@@ -686,17 +679,39 @@ main.wrap{
         </div>
 
         <div class="ex-box">
-          <h4>Contoh Bab 1: Dari angka {1, 2, 3, 4, 5}, berapa banyak bilangan 3 angka BERBEDA yang ganjil?</h4>
+          <h4>Contoh Pos 1: Dari angka {1, 2, 3, 4, 5}, berapa banyak bilangan 3 angka BERBEDA yang ganjil?</h4>
           <ol class="ex-steps" id="ex0"></ol>
           <button class="btn btn-outline btn-sm" type="button" id="exBtn0">Tampilkan Langkah Berikutnya</button>
         </div>
+
+        <div class="actions-bar">
+          <button class="btn btn-outline" type="button" data-go="0">&larr; Kembali ke Pos 0</button>
+          <button class="btn btn-forest" type="button" data-ps="1-q">Kerjakan 4 Tantangan Pos 1 &rarr;</button>
+        </div>
       </div>
 
-      <!-- TAB 1: PERMUTASI + COMPARATOR P vs C -->
-      <div class="tab-panel" id="tab1">
+      <div class="pos-pane" id="pane-1-q">
+        <div id="quizBox1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POS 2: JEMBATAN BATU (PERMUTASI) -->
+  <section class="screen" id="pos2">
+    <div class="sheet">
+      <div class="kicker">Pos 2 dari 3 · Jembatan Batu Candi</div>
+      <h1 class="page-h1">Permutasi (Urutan Diperhatikan)</h1>
+      <p class="lead">Pelajari Permutasi biasa, unsur sama, dan siklis, lalu selesaikan 4 tantangan Pos 2 untuk meraih <b>Relik Kunci Batu</b> dan membuka <b>Pos 3</b>.</p>
+
+      <div class="pos-switch" role="tablist">
+        <button class="ps-btn active" type="button" data-ps="2-m">1. Materi &amp; Simulasi Pos 2</button>
+        <button class="ps-btn" type="button" data-ps="2-q">2. Tantangan Pos 2 <span class="ps-badge" id="p2Badge">0/4</span></button>
+      </div>
+
+      <div class="pos-pane active" id="pane-2-m">
         <div class="theory">
-          <h3>Permutasi — Urutan Sangat Diperhatikan!</h3>
-          <p><b>Permutasi</b> adalah penyusunan unsur-unsur dengan <b>memperhatikan urutan</b>. Artinya susunan <b>AB</b> dan <b>BA</b> dihitung sebagai <b>2 susunan berbeda</b> (misalnya Ketua &amp; Wakil, kode kunci batu, atau peringkat juara).</p>
+          <h3>Permutasi — Urutan Sangat Diperhatikan</h3>
+          <p><b>Permutasi</b> adalah penyusunan unsur-unsur dengan <b>memperhatikan urutan</b>. Susunan <b>AB</b> dan <b>BA</b> dihitung sebagai <b>2 susunan berbeda</b> (misalnya Ketua &amp; Wakil, kode kunci batu, atau peringkat juara).</p>
           <div class="formula-box">
             <b>Permutasi r dari n:</b> P(n, r) = n! / (n − r)!<br>
             <b>Permutasi Unsur Sama:</b> P = n! / (k₁! · k₂! · …)<br>
@@ -706,7 +721,7 @@ main.wrap{
 
         <div class="tool-card">
           <div class="tool-head">
-            <div class="tool-title">Alat 2 · Kunci Batu Candi — Pembanding Permutasi vs Kombinasi</div>
+            <div class="tool-title">Alat Pos 2 · Kunci Batu — Pembanding Permutasi vs Kombinasi</div>
           </div>
           <div class="ctrl-grid" style="grid-template-columns:1fr 1fr">
             <div class="sl-item"><label>Jumlah Simbol Batu (n) <b id="vN">4</b></label><input id="sN" type="range" min="3" max="5" value="4"></div>
@@ -727,16 +742,38 @@ main.wrap{
         </div>
 
         <div class="ex-box">
-          <h4>Contoh Bab 2: Banyak susunan huruf kata “RIMBA” dan susunan duduk melingkar 5 penjelajah</h4>
+          <h4>Contoh Pos 2: Banyak susunan huruf kata “RIMBA” dan duduk melingkar 5 penjelajah</h4>
           <ol class="ex-steps" id="ex1"></ol>
           <button class="btn btn-outline btn-sm" type="button" id="exBtn1">Tampilkan Langkah Berikutnya</button>
         </div>
+
+        <div class="actions-bar">
+          <button class="btn btn-outline" type="button" data-go="1">&larr; Kembali ke Pos 1</button>
+          <button class="btn btn-forest" type="button" data-ps="2-q">Kerjakan 4 Tantangan Pos 2 &rarr;</button>
+        </div>
       </div>
 
-      <!-- TAB 2: KOMBINASI + HANDSHAKE POLYGON SIMULATOR -->
-      <div class="tab-panel" id="tab2">
+      <div class="pos-pane" id="pane-2-q">
+        <div id="quizBox2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POS 3: GERBANG CANDI (KOMBINASI) -->
+  <section class="screen" id="pos3">
+    <div class="sheet">
+      <div class="kicker">Pos 3 dari 3 · Gerbang Candi Akar Rimba</div>
+      <h1 class="page-h1">Kombinasi (Urutan Tidak Diperhatikan)</h1>
+      <p class="lead">Pelajari Kombinasi &amp; cara cepat membedakannya dengan Permutasi, lalu selesaikan 4 tantangan Pos 3 untuk meraih <b>Relik Medali Kombinasi</b> dan membuka <b>Pos Refleksi</b>.</p>
+
+      <div class="pos-switch" role="tablist">
+        <button class="ps-btn active" type="button" data-ps="3-m">1. Materi &amp; Simulasi Pos 3</button>
+        <button class="ps-btn" type="button" data-ps="3-q">2. Tantangan Pos 3 <span class="ps-badge" id="p3Badge">0/4</span></button>
+      </div>
+
+      <div class="pos-pane active" id="pane-3-m">
         <div class="theory">
-          <h3>Kombinasi — Urutan Tidak Diperhatikan</h3>
+          <h3>Kombinasi — Pemilihan Tanpa Urutan</h3>
           <p><b>Kombinasi</b> adalah pemilihan unsur-unsur <b>tanpa memperhatikan urutan</b>. Memilih relik {A, B} sama saja dengan {B, A} — hanya dihitung <b>1 cara</b>.</p>
           <div class="formula-box">
             <b>Kombinasi r dari n:</b> C(n, r) = n! / (r! · (n − r)!)<br>
@@ -746,14 +783,14 @@ main.wrap{
             <thead><tr><th>Ciri Soal</th><th>Permutasi P(n, r)</th><th>Kombinasi C(n, r)</th></tr></thead>
             <tbody>
               <tr><td><b>Urutan</b></td><td>Penting (AB ≠ BA)</td><td>Tidak penting (AB = BA)</td></tr>
-              <tr><td><b>Kata Kunci</b></td><td>Jabatan (Ketua/Sekretaris), Peringkat, Kode/PIN, Duduk berjajar/melingkar</td><td>Memilih tim/panitia, Jabat tangan, Memilih soal/relik, Mengambil bola sekaligus</td></tr>
+              <tr><td><b>Kata Kunci</b></td><td>Jabatan (Ketua/Navigator), Peringkat, Kode/PIN, Duduk melingkar</td><td>Memilih tim/regu, Jabat tangan, Memilih soal/relik, Ambil bola sekaligus</td></tr>
             </tbody>
           </table>
         </div>
 
         <div class="tool-card">
           <div class="tool-head">
-            <div class="tool-title">Alat 3 · Lingkaran Jabat Tangan Penjelajah C(n, 2)</div>
+            <div class="tool-title">Alat Pos 3 · Lingkaran Jabat Tangan Penjelajah C(n, 2)</div>
             <span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--forest)" id="hsOut">C(5, 2) = 10 jabat tangan</span>
           </div>
           <div class="sl-item" style="margin-bottom:10px">
@@ -767,51 +804,41 @@ main.wrap{
         </div>
 
         <div class="ex-box">
-          <h4>Contoh Bab 3: Memilih 2 pemandu dan 2 peneliti dari 5 pemandu &amp; 4 peneliti</h4>
+          <h4>Contoh Pos 3: Memilih 2 pemandu dan 2 peneliti dari 5 pemandu &amp; 4 peneliti</h4>
           <ol class="ex-steps" id="ex2"></ol>
           <button class="btn btn-outline btn-sm" type="button" id="exBtn2">Tampilkan Langkah Berikutnya</button>
         </div>
-      </div>
 
-      <div class="actions-bar">
-        <button class="btn btn-outline" type="button" id="tabPrevBtn">&larr; Bab Sebelumnya</button>
-        <button class="btn btn-forest" type="button" id="tabNextBtn">Bab Berikutnya &rarr;</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCREEN 2: GERBANG CANDI (12 TANTANGAN EKSPEDISI) -->
-  <section class="screen" id="scr2">
-    <div class="sheet">
-      <div class="relic-bar">
-        <div class="rb-head">
-          <div class="rb-title">Ransel Relik Ekspedisi</div>
-          <span style="font-family:var(--mono);font-size:11px;color:var(--muted)" id="relicCountLbl">0 / 3 Relik Terkumpul</span>
+        <div class="actions-bar">
+          <button class="btn btn-outline" type="button" data-go="2">&larr; Kembali ke Pos 2</button>
+          <button class="btn btn-forest" type="button" data-ps="3-q">Kerjakan 4 Tantangan Pos 3 &rarr;</button>
         </div>
-        <div class="rb-grid" id="relicGrid"></div>
       </div>
-      <div id="quizSheet"></div>
+
+      <div class="pos-pane" id="pane-3-q">
+        <div id="quizBox3"></div>
+      </div>
     </div>
   </section>
 
-  <!-- SCREEN 3: JURNAL REFLEKSI -->
-  <section class="screen" id="scr3">
+  <!-- POS 4: REFLEKSI -->
+  <section class="screen" id="pos4">
     <div class="sheet">
-      <div class="kicker">Pos IV · Jurnal Penjelajah</div>
+      <div class="kicker">Pos 4 · Jurnal Penjelajah</div>
       <h1 class="page-h1">Refleksi Ekspedisi</h1>
       <div class="guide-box brass">
-        <div class="guide-av" id="avGuide3"></div>
+        <div class="guide-av" id="avGuide4"></div>
         <div>
           <div class="guide-who">Dr. Raka · Catatan Lapangan</div>
-          <div class="guide-tx">“Pintu Ruang Harta sudah di depan mata! Catat dulu refleksi perjalanan belajarmu agar sertifikat penjelajahmu bisa disegel lilin resmi.”</div>
+          <div class="guide-tx">“Ketiga pos sudah kamu taklukkan! Tulis refleksi perjalanan belajarmu di sini untuk membuka pintu terakhir: <b>Pos 5 — Ruang Harta &amp; Sertifikat Penjelajah</b>.”</div>
         </div>
       </div>
       <form id="refForm"></form>
     </div>
   </section>
 
-  <!-- SCREEN 4: RUANG HARTA (SERTIFIKAT PNG) -->
-  <section class="screen" id="scr4">
+  <!-- POS 5: RUANG HARTA & SERTIFIKAT PNG -->
+  <section class="screen" id="pos5">
     <div class="sheet" id="resultSheet"></div>
   </section>
 
@@ -823,7 +850,6 @@ main.wrap{
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const LET = ['A','B','C','D','E'];
-
 function fact(n){ let r=1; for(let i=2;i<=n;i++) r*=i; return r; }
 
 /* ================= BESPOKE SVG ART (ZERO EMOJIS) ================= */
@@ -839,16 +865,21 @@ function explorerAvatar(){
     '<path d="M34 48 Q40 53 46 48" fill="none" stroke="#1b221e" stroke-width="1.6" stroke-linecap="round"/>'+
   '</svg>';
 }
-function relicSVG(idx, lit){
-  const col = lit ? '#f3ede0' : '#6d7870';
-  const acc = lit ? '#d4a24c' : '#9ca3af';
-  if(idx === 0) return '<svg viewBox="0 0 40 40" width="24" height="24"><circle cx="20" cy="20" r="14" fill="none" stroke="'+acc+'" stroke-width="2.2"/><polygon points="20,9 23.5,20 20,18 16.5,20" fill="'+acc+'"/><polygon points="20,31 23.5,20 20,22 16.5,20" fill="'+col+'"/></svg>';
-  if(idx === 1) return '<svg viewBox="0 0 40 40" width="24" height="24"><circle cx="15" cy="20" r="7" fill="none" stroke="'+acc+'" stroke-width="2.4"/><line x1="22" y1="20" x2="34" y2="20" stroke="'+col+'" stroke-width="2.6"/><line x1="29" y1="20" x2="29" y2="26" stroke="'+col+'" stroke-width="2.4"/><line x1="33" y1="20" x2="33" y2="25" stroke="'+col+'" stroke-width="2.4"/></svg>';
-  return '<svg viewBox="0 0 40 40" width="24" height="24"><polygon points="20,6 32,16 27,32 13,32 8,16" fill="none" stroke="'+acc+'" stroke-width="2.2"/><circle cx="20" cy="20" r="5" fill="'+col+'"/></svg>';
+function relicSVG(idx){
+  if(idx === 0) return '<svg viewBox="0 0 40 40" width="32" height="32"><circle cx="20" cy="20" r="14" fill="none" stroke="#d4a24c" stroke-width="2.2"/><polygon points="20,9 23.5,20 20,18 16.5,20" fill="#d4a24c"/><polygon points="20,31 23.5,20 20,22 16.5,20" fill="#f3ede0"/></svg>';
+  if(idx === 1) return '<svg viewBox="0 0 40 40" width="32" height="32"><circle cx="15" cy="20" r="7" fill="none" stroke="#d4a24c" stroke-width="2.4"/><line x1="22" y1="20" x2="34" y2="20" stroke="#f3ede0" stroke-width="2.6"/><line x1="29" y1="20" x2="29" y2="26" stroke="#f3ede0" stroke-width="2.4"/><line x1="33" y1="20" x2="33" y2="25" stroke="#f3ede0" stroke-width="2.4"/></svg>';
+  return '<svg viewBox="0 0 40 40" width="32" height="32"><polygon points="20,6 32,16 27,32 13,32 8,16" fill="none" stroke="#d4a24c" stroke-width="2.2"/><circle cx="20" cy="20" r="5" fill="#f3ede0"/></svg>';
 }
 
-/* ================= DATA ================= */
-const STEP_NAMES = ['Kamp Dasar', 'Hutan Rimba', 'Gerbang Candi', 'Refleksi', 'Ruang Harta'];
+/* ================= POS DEFINITIONS & DATA ================= */
+const POS_META = [
+  {code:'Pos 0', short:'Kamp',      title:'Kamp Dasar'},
+  {code:'Pos 1', short:'Faktorial', title:'Pos 1 · Faktorial & Slot'},
+  {code:'Pos 2', short:'Permutasi', title:'Pos 2 · Permutasi'},
+  {code:'Pos 3', short:'Kombinasi', title:'Pos 3 · Kombinasi'},
+  {code:'Pos 4', short:'Refleksi',  title:'Pos 4 · Refleksi'},
+  {code:'Pos 5', short:'Harta',     title:'Pos 5 · Ruang Harta'}
+];
 
 const OBJECTIVES = [
   'Memahami konsep notasi faktorial (n!) dan menyederhanakan operasi pembagian faktorial dengan cepat.',
@@ -876,140 +907,127 @@ const EXAMPLES = [
 ];
 
 const RELICS = [
-  {name:'Kompas Pencacahan', sub:'Zona 1 · Faktorial & Slot', desc:'Kamu menembus percabangan Hutan Rimba! Kompas Pencacahan kini menyala dan membuka gerbang Zona Permutasi.'},
-  {name:'Kunci Batu Permutasi', sub:'Zona 2 · Permutasi', desc:'Kunci batu candi berputar tepat sesuai urutan simbol! Tinggal satu zona terakhir menuju Ruang Harta.'},
-  {name:'Medali Kombinasi', sub:'Zona 3 · Kombinasi', desc:'Ketiga relik kuno lengkap di ranselmu! Pintu Ruang Harta Candi Akar Rimba kini terbuka lebar.'}
+  {name:'Kompas Pencacahan', nextPos:2, nextLabel:'Buka Gerbang Pos 2 (Permutasi) →', desc:'Pos 1 tuntas! Kompas Pencacahan kini menyala di ranselmu dan membuka kunci jembatan menuju Pos 2 (Permutasi).'},
+  {name:'Kunci Batu Permutasi', nextPos:3, nextLabel:'Buka Gerbang Pos 3 (Kombinasi) →', desc:'Pos 2 tuntas! Kunci Batu Candi berputar sempurna dan membuka jalan menuju Pos 3 (Kombinasi).'},
+  {name:'Medali Kombinasi', nextPos:4, nextLabel:'Lanjut ke Pos 4 (Refleksi) →', desc:'Pos 3 tuntas! Ketiga relik kuno lengkap terkumpul. Kini Pos 4 (Refleksi) terbuka sebelum pintu Ruang Harta!'}
 ];
 
-// 12 VERIFIED QUESTIONS (Silabus No. 1: Faktorial, Filling Slots, Permutasi, Kombinasi)
+// 12 VERIFIED QUESTIONS (4 per Pos: Pos 1 = 0..3, Pos 2 = 4..7, Pos 3 = 8..11)
 const Q = [
-  // ZONA 1: FAKTORIAL & ATURAN PENGISIAN TEMPAT (0..3)
+  // POS 1 (posIdx 1 -> indices 0..3)
   {
-    zona:0, tag:'Zona 1 · Faktorial',
-    premise:'Di batu gerbang pertama terukir pecahan faktorial yang harus disederhanakan agar jembatan turun.',
+    pos:1, tag:'Pos 1 · Faktorial',
+    premise:'Di batu gerbang Pos 1 terukir pecahan faktorial yang harus disederhanakan agar jembatan turun.',
     q:'Nilai dari 8! / (6! × 2!) adalah ...',
-    o:['14','24','28','56','112'],
-    a:2,
+    o:['14','24','28','56','112'], a:2,
     hint:'Uraikan 8! = 8 × 7 × 6! lalu coret 6! di pembilang dan penyebut.',
     e:'8! / (6! × 2!) = (8 × 7 × 6!) / (6! × 2 × 1) = 56 / 2 = 28.'
   },
   {
-    zona:0, tag:'Zona 1 · Aturan Perkalian (Rute)',
-    premise:'Peta ekspedisi mencatat 3 jalur dari Kamp Dasar ke Hutan Rimba, 4 jalur dari Hutan Rimba ke Jembatan Gantung, dan 2 jalur dari Jembatan Gantung ke Gerbang Candi.',
+    pos:1, tag:'Pos 1 · Aturan Perkalian (Rute)',
+    premise:'Peta mencatat 3 jalur dari Kamp Dasar ke Hutan Rimba, 4 jalur dari Hutan Rimba ke Jembatan Gantung, dan 2 jalur dari Jembatan Gantung ke Gerbang Candi.',
     q:'Banyak rute perjalanan berbeda dari Kamp Dasar menuju Gerbang Candi adalah ...',
-    o:['9 rute','14 rute','18 rute','24 rute','48 rute'],
-    a:3,
-    hint:'Karena perjalanan dilakukan berurutan dari satu pos ke pos berikutnya, gunakan aturan perkalian.',
+    o:['9 rute','14 rute','18 rute','24 rute','48 rute'], a:3,
+    hint:'Karena perjalanan dilakukan berurutan dari satu tahap ke tahap berikutnya, gunakan aturan perkalian.',
     e:'Dengan aturan perkalian: 3 × 4 × 2 = 24 rute perjalanan berbeda.'
   },
   {
-    zona:0, tag:'Zona 1 · Pengisian Tempat (Angka Berbeda)',
+    pos:1, tag:'Pos 1 · Pengisian Tempat (Angka Berbeda)',
     premise:'Gembok peti perbekalan memerlukan kode bilangan 3 angka yang disusun dari angka {1, 2, 3, 4, 5}.',
     q:'Banyak bilangan 3 angka BERBEDA yang dapat dibentuk dari angka {1, 2, 3, 4, 5} adalah ...',
-    o:['15','60','100','120','125'],
-    a:1,
-    hint:'Karena angkanya berbeda (tidak boleh berulang), slot pertama punya 5 pilihan, kedua 4, ketiga 3.',
-    e:'Slot ratusan = 5, slot puluhan = 4, slot satuan = 3. Total = 5 × 4 × 3 = 60 bilangan. (125 jika angka boleh berulang.)'
+    o:['15','60','100','120','125'], a:1,
+    hint:'Karena angkanya berbeda (tidak boleh berulang), slot pertama 5 pilihan, kedua 4 pilihan, ketiga 3 pilihan.',
+    e:'Slot ratusan = 5, puluhan = 4, satuan = 3. Total = 5 × 4 × 3 = 60 bilangan.'
   },
   {
-    zona:0, tag:'Zona 1 · Pengisian Tempat Bersyarat',
-    premise:'Untuk melewati pintu sungai, penjelajah harus menekan sandi 3 angka berbeda yang bernilai GENAP dari {1, 2, 3, 4, 5, 6}.',
+    pos:1, tag:'Pos 1 · Pengisian Tempat Bersyarat',
+    premise:'Untuk melewati pintu sungai menuju Pos 2, tekan sandi 3 angka berbeda bernilai GENAP dari {1, 2, 3, 4, 5, 6}.',
     q:'Banyak kode 3 angka berbeda bernilai genap yang dapat disusun dari {1, 2, 3, 4, 5, 6} adalah ...',
-    o:['36','48','60','72','120'],
-    a:2,
-    hint:'Isi slot satuan lebih dulu! Angka genap yang tersedia adalah {2, 4, 6} (3 pilihan), lalu sisa 5 angka untuk ratusan dan 4 untuk puluhan.',
-    e:'Satuan (genap: 2, 4, 6) = 3 cara. Ratusan (sisa 5 angka) = 5 cara. Puluhan (sisa 4 angka) = 4 cara. Total = 5 × 4 × 3 = 60 kode.'
+    o:['36','48','60','72','120'], a:2,
+    hint:'Isi slot satuan lebih dulu! Angka genap tersedia {2, 4, 6} (3 cara), lalu sisa 5 angka untuk ratusan dan 4 untuk puluhan.',
+    e:'Satuan (genap: 2, 4, 6) = 3 cara. Ratusan = 5 cara. Puluhan = 4 cara. Total = 5 × 4 × 3 = 60 kode.'
   },
 
-  // ZONA 2: PERMUTASI (4..7)
+  // POS 2 (posIdx 2 -> indices 4..7)
   {
-    zona:1, tag:'Zona 2 · Permutasi Jabatan',
-    premise:'Dari 6 penjelajah yang tiba di Jembatan Gantung, dipilih 3 orang untuk mengisi tugas berbeda: Ketua, Navigator, dan Juru Foto.',
+    pos:2, tag:'Pos 2 · Permutasi Jabatan',
+    premise:'Dari 6 penjelajah yang tiba di Pos 2, dipilih 3 orang untuk tugas berbeda: Ketua, Navigator, dan Juru Foto.',
     q:'Banyak susunan pengurus ekspedisi yang mungkin dibentuk adalah ...',
-    o:['18','20','60','120','720'],
-    a:3,
-    hint:'Karena jabatan Ketua, Navigator, dan Juru Foto berbeda (urutan diperhatikan), gunakan Permutasi P(6, 3).',
-    e:'P(6, 3) = 6! / (6 − 3)! = 6 × 5 × 4 = 120 susunan. (20 adalah Kombinasi C(6,3) bila jabatan tidak dibedakan.)'
+    o:['18','20','60','120','720'], a:3,
+    hint:'Jabatan Ketua, Navigator, dan Juru Foto berbeda (urutan diperhatikan) ⇒ gunakan Permutasi P(6, 3).',
+    e:'P(6, 3) = 6! / (6 − 3)! = 6 × 5 × 4 = 120 susunan.'
   },
   {
-    zona:1, tag:'Zona 2 · Nilai Permutasi',
-    premise:'Sebuah ukiran sandi di dinding candi meminta nilai tepat dari P(7, 2).',
+    pos:2, tag:'Pos 2 · Nilai Permutasi',
+    premise:'Ukiran sandi di dinding jembatan batu meminta nilai tepat dari P(7, 2).',
     q:'Nilai dari permutasi P(7, 2) adalah ...',
-    o:['14','21','42','49','56'],
-    a:2,
+    o:['14','21','42','49','56'], a:2,
     hint:'Gunakan P(n, r) = n! / (n − r)! = 7! / 5!.',
-    e:'P(7, 2) = 7! / (7 − 2)! = (7 × 6 × 5!) / 5! = 7 × 6 = 42.'
+    e:'P(7, 2) = 7! / 5! = 7 × 6 = 42.'
   },
   {
-    zona:1, tag:'Zona 2 · Permutasi Unsur Sama',
-    premise:'Pada tablet batu di lereng candi terukir kata “GUNUNG” yang memiliki beberapa huruf berulang.',
+    pos:2, tag:'Pos 2 · Permutasi Unsur Sama',
+    premise:'Pada tablet batu di Pos 2 terukir kata “GUNUNG” yang memiliki huruf berulang.',
     q:'Banyak susunan huruf berbeda yang dapat dibentuk dari semua huruf pada kata “GUNUNG” adalah ...',
-    o:['60','90','120','180','720'],
-    a:1,
-    hint:'Kata GUNUNG terdiri dari 6 huruf dengan G=2, U=2, dan N=2. Bagi 6! dengan (2! × 2! × 2!).',
-    e:'P = 6! / (2! × 2! × 2!) = 720 / (2 × 2 × 2) = 720 / 8 = 90 susunan huruf berbeda.'
+    o:['60','90','120','180','720'], a:1,
+    hint:'Kata GUNUNG terdiri dari 6 huruf dengan G=2, U=2, N=2. Bagi 6! dengan (2! × 2! × 2!).',
+    e:'P = 6! / (2! × 2! × 2!) = 720 / 8 = 90 susunan huruf berbeda.'
   },
   {
-    zona:1, tag:'Zona 2 · Permutasi Siklis',
-    premise:'Malam hari di Kamp Rimba, 6 anggota ekspedisi duduk melingkar mengelilingi api unggun untuk menyusun strategi.',
+    pos:2, tag:'Pos 2 · Permutasi Siklis',
+    premise:'Malam hari di Pos 2, 6 penjelajah duduk melingkar mengelilingi api unggun.',
     q:'Banyak cara mengatur posisi duduk melingkar keenam penjelajah tersebut adalah ...',
-    o:['24','60','120','360','720'],
-    a:2,
-    hint:'Untuk posisi melingkar tanpa kursi bernomor, gunakan permutasi siklis (n − 1)!.',
-    e:'Permutasi siklis untuk n = 6 adalah (6 − 1)! = 5! = 5 × 4 × 3 × 2 × 1 = 120 cara.'
+    o:['24','60','120','360','720'], a:2,
+    hint:'Posisi duduk melingkar menggunakan permutasi siklis (n − 1)!.',
+    e:'Permutasi siklis untuk n = 6 adalah (6 − 1)! = 5! = 120 cara.'
   },
 
-  // ZONA 3: KOMBINASI (8..11)
+  // POS 3 (posIdx 3 -> indices 8..11)
   {
-    zona:2, tag:'Zona 3 · Kombinasi Dasar',
-    premise:'Di dalam gua tersimpan 7 relik batu, namun ransel hanya muat membawa 3 relik sekaligus (urutan mengambil tidak berpengaruh).',
+    pos:3, tag:'Pos 3 · Kombinasi Dasar',
+    premise:'Di gua Pos 3 tersimpan 7 relik batu, namun ransel hanya muat membawa 3 relik sekaligus (urutan tidak berpengaruh).',
     q:'Banyak cara memilih 3 relik dari 7 relik yang tersedia adalah ...',
-    o:['21','35','42','70','210'],
-    a:1,
-    hint:'Karena urutan tidak diperhatikan, gunakan Kombinasi C(7, 3) = 7! / (3! × 4!).',
+    o:['21','35','42','70','210'], a:1,
+    hint:'Urutan tidak diperhatikan ⇒ Kombinasi C(7, 3) = 7! / (3! × 4!).',
     e:'C(7, 3) = (7 × 6 × 5) / (3 × 2 × 1) = 210 / 6 = 35 cara.'
   },
   {
-    zona:2, tag:'Zona 3 · Kombinasi Jabat Tangan',
-    premise:'Di Pos Pertemuan berkumpul 8 penjelajah dari berbagai regu. Sebelum berangkat, setiap orang saling berjabat tangan tepat satu kali.',
+    pos:3, tag:'Pos 3 · Kombinasi Jabat Tangan',
+    premise:'Di pelataran Gerbang Candi berkumpul 8 penjelajah yang semuanya saling berjabat tangan tepat satu kali.',
     q:'Banyak jabat tangan yang terjadi seluruhnya adalah ...',
-    o:['16','24','28','56','64'],
-    a:2,
-    hint:'Setiap 1 jabat tangan melibatkan 2 orang tanpa memperhatikan urutan (A–B sama dengan B–A) ⇒ C(8, 2).',
-    e:'C(8, 2) = (8 × 7) / (2 × 1) = 56 / 2 = 28 jabat tangan.'
+    o:['16','24','28','56','64'], a:2,
+    hint:'1 jabat tangan melibatkan 2 orang tanpa urutan (A–B sama dengan B–A) ⇒ C(8, 2).',
+    e:'C(8, 2) = (8 × 7) / 2 = 28 jabat tangan.'
   },
   {
-    zona:2, tag:'Zona 3 · Kombinasi Tim Campuran',
-    premise:'Untuk masuk Ruang Harta akan dibentuk regu inti berisi 3 pemandu dan 2 peneliti dari 5 pemandu serta 4 peneliti yang siap.',
+    pos:3, tag:'Pos 3 · Kombinasi Tim Campuran',
+    premise:'Untuk masuk Ruang Harta dibentuk regu inti berisi 3 pemandu dan 2 peneliti dari 5 pemandu serta 4 peneliti.',
     q:'Banyak cara membentuk regu inti ekspedisi tersebut adalah ...',
-    o:['16','30','45','60','120'],
-    a:3,
-    hint:'Hitung C(5, 3) untuk pemandu dan C(4, 2) untuk peneliti, lalu kalikan keduanya.',
-    e:'Pemandu: C(5, 3) = (5 × 4) / 2 = 10. Peneliti: C(4, 2) = (4 × 3) / 2 = 6. Total = 10 × 6 = 60 cara.'
+    o:['16','30','45','60','120'], a:3,
+    hint:'Hitung C(5, 3) untuk pemandu dan C(4, 2) untuk peneliti, lalu kalikan.',
+    e:'C(5, 3) = 10 dan C(4, 2) = 6. Total cara = 10 × 6 = 60 cara.'
   },
   {
-    zona:2, tag:'Zona 3 · Kunci Ruang Harta (Kombinasi Bersyarat)',
-    premise:'TANTANGAN TERAKHIR! Prasasti peti harta menyediakan 6 teka-teki, dan kamu wajib memilih 4 teka-teki dengan syarat teka-teki nomor 1 WAJIB dipilih.',
+    pos:3, tag:'Pos 3 · Kunci Gerbang Akhir (Kombinasi Bersyarat)',
+    premise:'KUNCI TERAKHIR POS 3! Prasasti menyediakan 6 teka-teki dan kamu wajib memilih 4 teka-teki dengan syarat nomor 1 WAJIB dipilih.',
     q:'Banyak cara memilih 4 dari 6 teka-teki jika teka-teki nomor 1 wajib dipilih adalah ...',
-    o:['5','10','15','20','30'],
-    a:1,
-    hint:'Karena nomor 1 sudah pasti dipilih, kamu tinggal memilih 3 teka-teki lagi dari 5 teka-teki sisanya ⇒ C(5, 3).',
-    e:'Sisa yang harus dipilih: 4 − 1 = 3 soal dari 6 − 1 = 5 soal tersisa. C(5, 3) = 5! / (3! × 2!) = (5 × 4) / 2 = 10 cara.'
+    o:['5','10','15','20','30'], a:1,
+    hint:'Nomor 1 sudah pasti dipilih, sehingga tinggal memilih 3 soal lagi dari 5 soal sisanya ⇒ C(5, 3).',
+    e:'Sisa pilihan: 4 − 1 = 3 soal dari 6 − 1 = 5 soal tersisa. C(5, 3) = (5 × 4) / 2 = 10 cara.'
   }
 ];
 
 const REF_QS = [
-  {t:'Seberapa paham kamu menyederhanakan bentuk faktorial dan memakai aturan pengisian tempat?', lo:'Belum paham', hi:'Sangat paham'},
-  {t:'Bagian materi mana yang paling mudah kamu kuasai?', part:true, lo:'Cukup mudah', hi:'Sangat mudah'},
-  {t:'Bagian materi mana yang masih terasa menantang?', part:true, lo:'Sangat sulit', hi:'Hampir paham'},
-  {t:'Seberapa lancar kamu membedakan soal Permutasi dan Kombinasi?', lo:'Masih tertukar', hi:'Sangat lancar'},
+  {t:'Seberapa paham kamu materi Pos 1 (Faktorial & Aturan Pengisian Tempat)?', lo:'Belum paham', hi:'Sangat paham'},
+  {t:'Pos mana yang paling mudah kamu taklukkan?', part:true, lo:'Cukup mudah', hi:'Sangat mudah'},
+  {t:'Pos mana yang paling menantang buatmu?', part:true, lo:'Sangat sulit', hi:'Hampir paham'},
+  {t:'Seberapa lancar kamu membedakan soal Permutasi (Pos 2) dan Kombinasi (Pos 3)?', lo:'Masih tertukar', hi:'Sangat lancar'},
   {t:'Seberapa percaya diri kamu menyelesaikan soal Kaidah Pencacahan secara mandiri?', lo:'Kurang yakin', hi:'Sangat yakin'}
 ];
 const REF_PARTS = [
-  'Faktorial (n!) dan penyederhanaannya',
-  'Aturan Pengisian Tempat (Filling Slots)',
-  'Permutasi biasa, unsur sama, dan siklis',
-  'Kombinasi C(n, r) dan pemilihan tim',
+  'Pos 1: Faktorial (n!) dan Aturan Pengisian Tempat',
+  'Pos 2: Permutasi biasa, unsur sama, dan siklis',
+  'Pos 3: Kombinasi C(n, r) dan pemilihan tim',
   'Membedakan kapan pakai Permutasi vs Kombinasi'
 ];
 
@@ -1017,29 +1035,30 @@ const REF_PARTS = [
 const state = {
   name: 'Penjelajah',
   kelas: 'XII',
-  cur: 0,
-  tab: 0,
+  cur: 0, // 0..5
   teacher: false,
+  pos0Cleared: false,
   obj: [false,false,false,false,false],
   ex: [1,1,1],
   factN: 5,
-  qi: 0,
-  answers: [],
-  hintShown: false,
+  // Per-Pos sub-pane ('m' = materi, 'q' = tantangan) & local question index (0..3)
+  posPane: {1:'m', 2:'m', 3:'m'},
+  posQi:   {1:0,   2:0,   3:0},
+  answers: {}, // global qIdx (0..11) -> {pick, ok}
+  hintShown: {},
   scratchOpen: false,
   scratchColor: '#1a4331',
   scratchStrokes: [],
   relicSeen: [false,false,false],
-  quizDone: false,
   reflectDone: false,
   scales: {},
   parts: {},
   notes: {t1:'', t3:''}
 };
 
-/* ================= ACOUSTIC EXPEDITION AUDIO (PENTATONIC) ================= */
+/* ================= ACOUSTIC EXPEDITION AUDIO ================= */
 let ac=null, bgmGain=null, sfxGain=null, bgmInt=null, bgmOn=false, stepIdx=0;
-const PENTA = [62,64,67,69,71,74,71,69, 64,67,69,74,76,74,71,67]; // D-major pentatonic expedition vibe
+const PENTA = [62,64,67,69,71,74,71,69, 64,67,69,74,76,74,71,67];
 const BASS = [50,50,47,47, 45,45,43,45];
 const m2f = m => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -1080,9 +1099,7 @@ function toggleBgm(){
       const tick = () => {
         if(!bgmOn || ac.state !== 'running') return;
         playOsc(m2f(PENTA[stepIdx % PENTA.length]), 0.01, 0.48, 'triangle', 0.09, bgmGain);
-        if(stepIdx % 2 === 0){
-          playOsc(m2f(BASS[Math.floor(stepIdx/2) % BASS.length]), 0.01, 0.85, 'sine', 0.14, bgmGain);
-        }
+        if(stepIdx % 2 === 0) playOsc(m2f(BASS[Math.floor(stepIdx/2) % BASS.length]), 0.01, 0.85, 'sine', 0.14, bgmGain);
         stepIdx++;
       };
       tick();
@@ -1103,66 +1120,106 @@ document.addEventListener('visibilitychange', () => {
   else if(bgmOn) ac.resume();
 });
 
-/* ================= TRAIL MAP & NAVIGATION ================= */
+/* ================= SEQUENTIAL POS LOCKING LOGIC ================= */
+function posQIndices(posNum){
+  const start = (posNum - 1) * 4;
+  return [start, start+1, start+2, start+3];
+}
+function posSolvedCount(posNum){
+  return posQIndices(posNum).filter(i => state.answers[i]).length;
+}
+function posCleared(posNum){
+  if(posNum === 0) return state.pos0Cleared;
+  if(posNum >= 1 && posNum <= 3) return posSolvedCount(posNum) === 4;
+  if(posNum === 4) return state.reflectDone;
+  return false;
+}
+function canGoPos(p){
+  if(p < 0 || p > 5) return false;
+  if(state.teacher) return true;
+  if(p === 0) return true;
+  if(p === 1) return state.pos0Cleared;
+  if(p === 2) return posCleared(1);
+  if(p === 3) return posCleared(2);
+  if(p === 4) return posCleared(3);
+  if(p === 5) return state.reflectDone;
+  return false;
+}
+function lockedReason(p){
+  if(p === 1) return 'Selesaikan pengarahan di Pos 0 (Kamp Dasar) dulu.';
+  if(p === 2) return 'Pos 2 terkunci! Selesaikan 4 tantangan di Pos 1 terlebih dahulu.';
+  if(p === 3) return 'Pos 3 terkunci! Selesaikan 4 tantangan di Pos 2 terlebih dahulu.';
+  if(p === 4) return 'Pos 4 terkunci! Selesaikan 4 tantangan di Pos 3 terlebih dahulu.';
+  if(p === 5) return 'Ruang Harta terkunci! Isi Jurnal Refleksi di Pos 4 dulu.';
+  return 'Pos belum terbuka.';
+}
+
+/* ================= 6-POS TRAIL MAP SVG ================= */
 function toast(msg){
   const el = $('#toast'); el.textContent = msg; el.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('show'), 2300);
+  clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove('show'), 2500);
 }
 function renderTrail(){
+  const totalSolved = Object.keys(state.answers).length;
+  const relicCount = [1,2,3].filter(p => posCleared(p)).length;
+  $('#trailStat').textContent = 'Relik: ' + relicCount + ' / 3  ·  Tantangan: ' + totalSolved + ' / 12';
+  $('#p1Badge').textContent = posSolvedCount(1) + '/4';
+  $('#p2Badge').textContent = posSolvedCount(2) + '/4';
+  $('#p3Badge').textContent = posSolvedCount(3) + '/4';
+
   const svg = $('#trailSvg');
-  const pts = [
-    {x:68,  y:34, lbl:'Kamp Dasar'},
-    {x:234, y:24, lbl:'Hutan Rimba'},
-    {x:400, y:36, lbl:'Gerbang Candi'},
-    {x:566, y:24, lbl:'Refleksi'},
-    {x:732, y:34, lbl:'Ruang Harta'}
-  ];
+  const xs = [64, 202, 340, 478, 616, 754];
+  const ys = [32, 22, 34, 22, 34, 28];
   let s = '';
-  // Base dotted trail
-  for(let i=0; i<pts.length-1; i++){
-    const a = pts[i], b = pts[i+1];
-    const done = i < state.cur;
-    s += '<path d="M'+a.x+' '+a.y+' Q'+((a.x+b.x)/2)+' '+((a.y+b.y)/2 + (i%2?8:-8))+' '+b.x+' '+b.y+'" fill="none" stroke="'+(done?'#a97524':'#cfc4ab')+'" stroke-width="'+(done?2.8:2)+'" '+(done?'':'stroke-dasharray="5 5"')+'/>';
+  for(let i=0; i<5; i++){
+    const unlocked = canGoPos(i + 1);
+    const mx = (xs[i] + xs[i+1])/2, my = (ys[i] + ys[i+1])/2 + (i%2 ? 9 : -9);
+    s += '<path d="M'+xs[i]+' '+ys[i]+' Q'+mx+' '+my+' '+xs[i+1]+' '+ys[i+1]+'" fill="none" stroke="'+(unlocked?'#a97524':'#cfc4ab')+'" stroke-width="'+(unlocked?2.8:2)+'" '+(unlocked?'':'stroke-dasharray="5 5"')+'/>';
   }
-  pts.forEach((p, i) => {
-    const active = i === state.cur, done = i < state.cur;
+  POS_META.forEach((m, i) => {
+    const active = i === state.cur;
+    const done = posCleared(i);
+    const unlocked = canGoPos(i);
     s += '<g style="cursor:pointer" data-tgo="'+i+'">';
-    if(active) s += '<circle cx="'+p.x+'" cy="'+p.y+'" r="15" fill="rgba(169,117,36,.18)"/>';
-    s += '<circle cx="'+p.x+'" cy="'+p.y+'" r="10" fill="'+(active?'#1a4331':(done?'#a97524':'#fbf8f1'))+'" stroke="'+(active||done?'#1a4331':'#b3a487')+'" stroke-width="2"/>';
-    s += '<text x="'+p.x+'" y="'+(p.y+3.5)+'" text-anchor="middle" fill="'+(active||done?'#ffffff':'#6d7870')+'" font-size="9.5" font-weight="700" font-family="IBM Plex Mono">'+(done?'✓':(i+1))+'</text>';
-    s += '<text x="'+p.x+'" y="60" text-anchor="middle" fill="'+(active?'#1a4331':'#6d7870')+'" font-size="10.5" font-weight="'+(active?'700':'500')+'" font-family="Plus Jakarta Sans">'+p.lbl+'</text>';
+    if(active) s += '<circle cx="'+xs[i]+'" cy="'+ys[i]+'" r="17" fill="rgba(169,117,36,.20)"/>';
+    s += '<circle cx="'+xs[i]+'" cy="'+ys[i]+'" r="12" fill="'+(active?'#1a4331':(done?'#a97524':(unlocked?'#fbf8f1':'#e8dfcc')))+'" stroke="'+(active||done?'#1a4331':(unlocked?'#a97524':'#b8aa8f'))+'" stroke-width="2"/>';
+    if(!unlocked){
+      // Clean SVG padlock icon inside locked node
+      s += '<rect x="'+(xs[i]-4.5)+'" y="'+(ys[i]-1)+'" width="9" height="6.5" rx="1.2" fill="#8b8270"/>';
+      s += '<path d="M'+(xs[i]-2.8)+' '+(ys[i]-1)+' V'+(ys[i]-3.5)+' A2.8 2.8 0 0 1 '+(xs[i]+2.8)+' '+(ys[i]-3.5)+' V'+(ys[i]-1)+'" fill="none" stroke="#8b8270" stroke-width="1.5"/>';
+    }else{
+      s += '<text x="'+xs[i]+'" y="'+(ys[i]+3.8)+'" text-anchor="middle" fill="'+(active||done?'#ffffff':'#1a4331')+'" font-size="10" font-weight="700" font-family="IBM Plex Mono">'+(done?'✓':i)+'</text>';
+    }
+    s += '<text x="'+xs[i]+'" y="64" text-anchor="middle" fill="'+(active?'#1a4331':(unlocked?'#455049':'#928978'))+'" font-size="10.2" font-weight="'+(active?'700':'600')+'" font-family="Plus Jakarta Sans">'+m.code+' · '+m.short+'</text>';
     s += '</g>';
   });
   svg.innerHTML = s;
   $$('#trailSvg [data-tgo]').forEach(g => g.onclick = () => {
     const idx = +g.dataset.tgo;
-    if(canGo(idx)){ cue('tap'); go(idx); }
-    else toast('Selesaikan pos sebelumnya dulu (atau aktifkan Mode Guru).');
+    if(canGoPos(idx)){ cue('tap'); goPos(idx); }
+    else toast(lockedReason(idx));
   });
 }
 
-function canGo(i){
-  if(i < 0 || i > 4) return false;
-  if(state.teacher) return true;
-  if(i === 3) return state.quizDone;
-  if(i === 4) return state.reflectDone;
-  return true;
-}
 function buildNav(){
   const nav = $('#stepNav'); nav.innerHTML = '';
-  STEP_NAMES.forEach((lbl, i) => {
+  POS_META.forEach((m, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'step-btn';
-    b.innerHTML = '<span class="sn">'+(i+1)+'.</span>' + lbl;
-    b.onclick = () => { cue('tap'); go(i); };
+    b.innerHTML = '<span class="sn">'+m.code+'</span>';
+    b.title = m.title;
+    b.onclick = () => {
+      if(canGoPos(i)){ cue('tap'); goPos(i); }
+      else toast(lockedReason(i));
+    };
     nav.appendChild(b);
   });
 }
 function updateNav(){
   $$('#stepNav .step-btn').forEach((b, i) => {
     b.classList.toggle('active', i === state.cur);
-    b.classList.toggle('done', i < state.cur);
-    b.disabled = !canGo(i);
+    b.classList.toggle('done', posCleared(i));
+    b.disabled = !canGoPos(i);
   });
   const tb = $('#teacherBtn');
   tb.classList.toggle('brass-on', state.teacher);
@@ -1170,20 +1227,42 @@ function updateNav(){
   tb.textContent = state.teacher ? 'Mode Guru: Aktif' : 'Tinjau Guru';
   renderTrail();
 }
-function go(i){
-  if(!canGo(i)) return;
-  state.cur = i;
-  $$('.screen').forEach((s, k) => s.classList.toggle('active', k === i));
+
+function setPosPane(posNum, mode){
+  state.posPane[posNum] = mode;
+  $$('#pos'+posNum+' .ps-btn').forEach(b => b.classList.toggle('active', b.dataset.ps === posNum + '-' + mode));
+  $('#pane-'+posNum+'-m').classList.toggle('active', mode === 'm');
+  $('#pane-'+posNum+'-q').classList.toggle('active', mode === 'q');
+  if(mode === 'm'){
+    if(posNum === 1) renderRouteSim();
+    if(posNum === 2) renderPCComparator();
+    if(posNum === 3) renderHandshakeSim();
+  }else{
+    renderPosQuiz(posNum);
+  }
+}
+
+function goPos(p){
+  if(!canGoPos(p)){ toast(lockedReason(p)); return; }
+  state.cur = p;
+  $$('.screen').forEach((s, k) => s.classList.toggle('active', k === p));
   window.scrollTo({top:0, behavior:'auto'});
   updateNav();
-  if(i === 1) setTab(state.tab);
-  if(i === 2){ renderRelics(); renderQuiz(); }
-  if(i === 3) renderReflect();
-  if(i === 4) renderResult();
+  if(p >= 1 && p <= 3) setPosPane(p, state.posPane[p]);
+  if(p === 4) renderReflect();
+  if(p === 5) renderResult();
 }
+
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]');
-  if(b){ cue('tap'); go(+b.dataset.go); }
+  if(b){ cue('tap'); goPos(+b.dataset.go); return; }
+  const ps = e.target.closest('[data-ps]');
+  if(ps){
+    cue('tap');
+    const [pStr, mode] = ps.dataset.ps.split('-');
+    setPosPane(+pStr, mode);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
 });
 
 /* ================= COVER & TOP TOOLS ================= */
@@ -1195,8 +1274,8 @@ function enterApp(asTeacher){
   cue('ok');
   $('#cover').classList.add('gone');
   document.body.classList.remove('cover-open');
-  go(0);
-  if(asTeacher) toast('Mode Tinjau Guru aktif — semua pos ekspedisi terbuka bebas.');
+  goPos(0);
+  if(asTeacher) toast('Mode Tinjau Guru aktif — seluruh Pos 0 hingga Pos 5 terbuka bebas.');
 }
 $('#enterBtn').onclick = () => enterApp(false);
 $('#teacherStartBtn').onclick = () => enterApp(true);
@@ -1210,11 +1289,11 @@ $('#homeBtn').onclick = () => {
 $('#teacherBtn').onclick = () => {
   state.teacher = !state.teacher;
   cue('tap'); updateNav();
-  toast(state.teacher ? 'Mode Tinjau Guru aktif — seluruh pos terbuka.' : 'Mode Tinjau Guru dimatikan.');
+  toast(state.teacher ? 'Mode Tinjau Guru aktif — semua kunci pos dibuka.' : 'Mode Tinjau Guru dimatikan — kembali ke mode wajib per-pos.');
 };
 $('#bgmBtn').onclick = toggleBgm;
 
-/* ================= OBJECTIVES ================= */
+/* ================= POS 0: OBJECTIVES ================= */
 function renderObjectives(){
   const ul = $('#objList'); ul.innerHTML = '';
   OBJECTIVES.forEach((t, i) => {
@@ -1228,22 +1307,15 @@ function renderObjectives(){
   });
   $('#objCount').textContent = state.obj.filter(Boolean).length + ' dari ' + OBJECTIVES.length + ' ditandai';
 }
+$('#unlockPos1Btn').onclick = () => {
+  state.pos0Cleared = true;
+  cue('ok');
+  updateNav();
+  goPos(1);
+  toast('Pos 1 terbuka! Pelajari materi lalu taklukkan 4 tantangannya.');
+};
 
-/* ================= MATERI TABS & EXAMPLES ================= */
-function setTab(k){
-  state.tab = k;
-  $$('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === k));
-  $$('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === k));
-  $('#tabPrevBtn').style.visibility = k === 0 ? 'hidden' : 'visible';
-  $('#tabNextBtn').textContent = k === 2 ? 'Mulai Ekspedisi Gerbang Candi (12 Soal) →' : 'Bab Berikutnya →';
-  if(k === 0) renderRouteSim();
-  if(k === 1) renderPCComparator();
-  if(k === 2) renderHandshakeSim();
-}
-$$('.tab-btn').forEach(b => b.onclick = () => { cue('tap'); setTab(+b.dataset.tab); });
-$('#tabPrevBtn').onclick = () => { if(state.tab > 0){ cue('tap'); setTab(state.tab - 1); window.scrollTo({top:0,behavior:'smooth'}); } };
-$('#tabNextBtn').onclick = () => { cue('tap'); if(state.tab < 2){ setTab(state.tab + 1); window.scrollTo({top:0,behavior:'smooth'}); } else go(2); };
-
+/* ================= EXAMPLES ================= */
 function renderExamples(){
   for(let k=0; k<3; k++){
     const ol = $('#ex'+k); ol.innerHTML = '';
@@ -1259,15 +1331,12 @@ for(let k=0; k<3; k++){
   $('#exBtn'+k).onclick = () => { if(state.ex[k] < EXAMPLES[k].length){ state.ex[k]++; cue('tap'); renderExamples(); } };
 }
 
-/* ================= ALAT 1: ROUTE MULTIPLICATION + FACTORIAL ================= */
+/* ================= ALAT POS 1: ROUTE & FACTORIAL ================= */
 function renderRouteSim(){
   const r1 = +$('#sR1').value, r2 = +$('#sR2').value, r3 = +$('#sR3').value;
   $('#vR1').textContent = r1; $('#vR2').textContent = r2; $('#vR3').textContent = r3;
   $('#routeTotalLabel').textContent = 'Total: ' + r1 + ' × ' + r2 + ' × ' + r3 + ' = ' + (r1*r2*r3) + ' rute';
-
-  const svg = $('#routeSvg');
-  const xs = [60, 220, 380, 540], y = 92;
-  const lbls = ['Kamp', 'Hutan', 'Jembatan', 'Candi'];
+  const svg = $('#routeSvg'), xs = [60, 220, 380, 540], y = 92, lbls = ['Kamp', 'Hutan', 'Jembatan', 'Candi'];
   let s = '';
   const drawCurves = (xA, xB, count, col) => {
     for(let i=0; i<count; i++){
@@ -1279,7 +1348,6 @@ function renderRouteSim(){
   drawCurves(xs[0], xs[1], r1, '#1a4331');
   drawCurves(xs[1], xs[2], r2, '#a97524');
   drawCurves(xs[2], xs[3], r3, '#9e2a2b');
-
   xs.forEach((cx, i) => {
     s += '<circle cx="'+cx+'" cy="'+y+'" r="18" fill="#fbf8f1" stroke="#1a4331" stroke-width="2.4"/>';
     s += '<text x="'+cx+'" y="'+(y+4)+'" text-anchor="middle" fill="#1a4331" font-size="11" font-weight="700" font-family="IBM Plex Mono">'+(i+1)+'</text>';
@@ -1307,7 +1375,7 @@ function renderFactorialExplorer(){
   }
 }
 
-/* ================= ALAT 2: PERMUTATION VS COMBINATION COMPARATOR ================= */
+/* ================= ALAT POS 2: PERMUTATION VS COMBINATION ================= */
 function genPerms(arr, r){
   if(r === 0) return [''];
   const out = [];
@@ -1331,32 +1399,25 @@ function renderPCComparator(){
   let r = +$('#sR').value;
   if(r > n){ r = n; $('#sR').value = n; }
   $('#vN').textContent = n; $('#vR').textContent = r;
-
   const syms = ['A','B','C','D','E'].slice(0, n);
-  const perms = genPerms(syms, r);
-  const combs = genCombs(syms, r, 0);
-
+  const perms = genPerms(syms, r), combs = genCombs(syms, r, 0);
   $('#pCount').textContent = perms.length;
   $('#cCount').textContent = combs.length;
   $('#pFormula').textContent = n+'! / ('+n+' − '+r+')! = '+perms.length+' (urutan dibedakan)';
   $('#cFormula').textContent = n+'! / ('+r+'! · '+(n-r)+'!) = '+combs.length+' (urutan diabaikan)';
-
   $('#pList').innerHTML = perms.slice(0, 60).map(s => '<span class="stone">'+s+'</span>').join('') + (perms.length > 60 ? '<span class="stone">+'+(perms.length-60)+' lagi</span>' : '');
   $('#cList').innerHTML = combs.map(s => '<span class="stone">'+s+'</span>').join('');
 }
 $('#sN').addEventListener('input', renderPCComparator);
 $('#sR').addEventListener('input', renderPCComparator);
 
-/* ================= ALAT 3: HANDSHAKE COMBINATION POLYGON ================= */
+/* ================= ALAT POS 3: HANDSHAKE POLYGON ================= */
 function renderHandshakeSim(){
   const n = +$('#sHS').value;
   $('#vHS').textContent = n;
   const total = n * (n - 1) / 2;
   $('#hsOut').textContent = 'C(' + n + ', 2) = (' + n + ' × ' + (n-1) + ') / 2 = ' + total + ' jabat tangan';
-
-  const svg = $('#hsSvg');
-  const cx = 260, cy = 105, R = 76;
-  const pts = [];
+  const svg = $('#hsSvg'), cx = 260, cy = 105, R = 76, pts = [];
   for(let i=0; i<n; i++){
     const ang = -Math.PI/2 + i * (Math.PI*2 / n);
     pts.push({x: cx + R*Math.cos(ang), y: cy + R*Math.sin(ang), lbl: 'P'+(i+1)});
@@ -1375,42 +1436,34 @@ function renderHandshakeSim(){
 }
 $('#sHS').addEventListener('input', renderHandshakeSim);
 
-/* ================= RELIC TRACKER ================= */
-function zonaSolved(z){
-  return Q.reduce((acc, q, i) => acc + (q.zona === z && state.answers[i] ? 1 : 0), 0);
-}
-function renderRelics(){
-  const done = [0,1,2].map(z => zonaSolved(z) === 4);
-  $('#relicCountLbl').textContent = done.filter(Boolean).length + ' / 3 Relik Terkumpul';
-  const grid = $('#relicGrid'); grid.innerHTML = '';
-  RELICS.forEach((rl, i) => {
-    const div = document.createElement('div');
-    div.className = 'relic-card' + (done[i] ? ' found' : '');
-    div.innerHTML =
-      '<div class="rc-ico">'+relicSVG(i, done[i])+'</div>'+
-      '<div><div class="rc-name">'+rl.name+'</div><div class="rc-sub">'+rl.sub+'</div></div>'+
-      '<div class="rc-stat">'+(done[i] ? 'TERBUKA' : zonaSolved(i)+'/4')+'</div>';
-    grid.appendChild(div);
-  });
-}
-function showRelicUnlock(z){
-  const r = RELICS[z]; if(!r) return;
-  $('#rmKicker').textContent = 'RELIK ' + (z+1) + ' DARI 3 TERBUKA';
-  $('#rmArt').innerHTML = '<div style="width:66px;height:66px;border-radius:14px;background:#1a4331;display:grid;place-items:center;margin:0 auto">' + relicSVG(z, true) + '</div>';
+/* ================= RELIC UNLOCK INTERLUDE ================= */
+let relicNextTarget = 2;
+function showRelicUnlock(posNum){
+  const r = RELICS[posNum - 1]; if(!r) return;
+  relicNextTarget = r.nextPos;
+  $('#rmKicker').textContent = 'POS ' + posNum + ' TUNTAS · RELIK ' + posNum + ' / 3 TERBUKA';
+  $('#rmArt').innerHTML = '<div style="width:66px;height:66px;border-radius:14px;background:#1a4331;display:grid;place-items:center;margin:0 auto">' + relicSVG(posNum - 1) + '</div>';
   $('#rmTitle').textContent = r.name;
   $('#rmDesc').textContent = r.desc;
+  $('#rmNextBtn').textContent = r.nextLabel;
   cue('relic');
   $('#relicModal').classList.add('open');
 }
-$('#rmCloseBtn').onclick = () => { cue('tap'); $('#relicModal').classList.remove('open'); };
-$('#relicModal').addEventListener('click', e => { if(e.target === $('#relicModal')){ cue('tap'); $('#relicModal').classList.remove('open'); } });
+$('#rmNextBtn').onclick = () => {
+  cue('tap');
+  $('#relicModal').classList.remove('open');
+  goPos(relicNextTarget);
+};
+$('#relicModal').addEventListener('click', e => {
+  if(e.target === $('#relicModal')){ cue('tap'); $('#relicModal').classList.remove('open'); }
+});
 
-/* ================= SCRATCHPAD (KERTAS BURAM EKSPEDISI) ================= */
-function initScratchpad(){
-  const cv = $('#scratchCanvas'); if(!cv) return;
+/* ================= SCRATCHPAD ================= */
+function initScratchpad(posNum){
+  const cv = $('#scCanvas'+posNum); if(!cv) return;
   const cx = cv.getContext('2d');
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const w = Math.max(300, Math.round(cv.getBoundingClientRect().width || 680)), h = 175;
+  const w = Math.max(300, Math.round(cv.getBoundingClientRect().width || 680)), h = 170;
   cv.width = w * dpr; cv.height = h * dpr;
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   cx.lineCap = 'round'; cx.lineJoin = 'round';
@@ -1446,181 +1499,193 @@ function initScratchpad(){
   };
   cv.onpointerup = cv.onpointercancel = () => { down = false; cur = null; };
 
-  $('#scGreen').onclick = () => { state.scratchColor = '#1a4331'; toast('Tinta Hijau Rimba'); };
-  $('#scRed').onclick = () => { state.scratchColor = '#9e2a2b'; toast('Tinta Merah'); };
-  $('#scUndo').onclick = () => { state.scratchStrokes.pop(); redraw(); };
-  $('#scClear').onclick = () => { state.scratchStrokes = []; redraw(); };
+  $('#scGreen'+posNum).onclick = () => { state.scratchColor = '#1a4331'; toast('Tinta Hijau Rimba'); };
+  $('#scRed'+posNum).onclick = () => { state.scratchColor = '#9e2a2b'; toast('Tinta Merah'); };
+  $('#scUndo'+posNum).onclick = () => { state.scratchStrokes.pop(); redraw(); };
+  $('#scClear'+posNum).onclick = () => { state.scratchStrokes = []; redraw(); };
 }
 
-/* ================= EXPEDITION QUIZ (12 SOAL) ================= */
-function renderQuiz(){
-  const box = $('#quizSheet');
-  const answered = state.answers.filter(Boolean).length;
-  const okCount = state.answers.filter(a => a && a.ok).length;
+/* ================= PER-POS QUIZ ENGINE (4 SOAL PER POS) ================= */
+function renderPosQuiz(posNum){
+  const box = $('#quizBox'+posNum);
+  const idxs = posQIndices(posNum);
+  const solved = posSolvedCount(posNum);
+  const okInPos = idxs.filter(i => state.answers[i] && state.answers[i].ok).length;
+  const localI = state.posQi[posNum];
+  const gIdx = idxs[localI];
+  const q = Q[gIdx];
+  const ans = state.answers[gIdx];
+  const rInfo = RELICS[posNum - 1];
 
-  if(state.quizDone){
-    const pct = Math.round(okCount / Q.length * 100);
-    box.innerHTML =
-      '<div class="kicker">Pos III · Gerbang Candi Terbuka</div>'+
-      '<h1 class="page-h1">Seluruh 12 Tantangan Ekspedisi Selesai!</h1>'+
-      '<p class="lead">Kamu menjawab benar <b>'+okCount+' dari '+Q.length+' tantangan</b> ('+pct+'%). Lanjutkan ke Jurnal Refleksi untuk membuka Ruang Harta dan mencetak Sertifikat Penjelajah.</p>'+
-      '<div class="q-dots" id="qDots"></div>'+
-      '<div class="actions-bar"><button class="btn btn-outline" type="button" id="reviewQBtn">Tinjau Ulang Soal</button><button class="btn btn-forest" type="button" data-go="3">Lanjut ke Refleksi &rarr;</button></div>';
-    drawDots();
-    $('#reviewQBtn').onclick = () => { state.quizDone = false; state.qi = 0; renderQuiz(); };
-    return;
+  let bannerHtml = '';
+  if(solved === 4){
+    bannerHtml =
+      '<div class="pos-cleared-banner">'+
+        '<div style="width:52px;height:52px;border-radius:12px;background:#1a4331;display:grid;place-items:center;margin:0 auto">'+relicSVG(posNum-1)+'</div>'+
+        '<h3>Pos '+posNum+' Tuntas · '+rInfo.name+' Terbuka!</h3>'+
+        '<p>Kamu menjawab benar <b>'+okInPos+' dari 4 tantangan</b> di Pos '+posNum+'. Gerbang menuju Pos '+(posNum+1)+' sekarang terbuka!</p>'+
+        '<button class="btn btn-forest" type="button" data-go="'+rInfo.nextPos+'">'+rInfo.nextLabel+'</button>'+
+      '</div>';
   }
 
-  const q = Q[state.qi];
-  const ans = state.answers[state.qi];
   box.innerHTML =
-    '<div class="q-top"><div class="q-meta">'+q.tag+' · Tantangan '+(state.qi+1)+' / '+Q.length+'</div><div class="q-score">Benar: '+okCount+' / '+Q.length+'</div></div>'+
-    '<div class="prog-track"><div class="prog-fill" style="width:'+(answered/Q.length*100)+'%"></div></div>'+
-    '<div class="q-dots" id="qDots"></div>'+
+    bannerHtml +
+    '<div class="q-top"><div class="q-meta">'+q.tag+' · Soal '+(localI+1)+' / 4</div><div class="q-score">Benar di Pos '+posNum+': '+okInPos+' / 4</div></div>'+
+    '<div class="prog-track"><div class="prog-fill" style="width:'+(solved/4*100)+'%"></div></div>'+
+    '<div class="q-dots" id="pDots'+posNum+'"></div>'+
     '<div class="q-premise">'+q.premise+'</div>'+
-    '<div class="q-text" id="qText"></div>'+
-    '<div class="hint-panel'+(state.hintShown?' show':'')+'" id="hintPanel"><b>Kompas Petunjuk:</b> '+q.hint+'</div>'+
-    '<div class="scratch-wrap'+(state.scratchOpen?' open':'')+'" id="scratchWrap">'+
-      '<div class="scratch-bar"><span>Kertas Buram Hitungan</span><div class="scratch-tools">'+
-        '<button class="chip-btn" type="button" id="scGreen">Tinta Hijau</button>'+
-        '<button class="chip-btn" type="button" id="scRed">Tinta Merah</button>'+
-        '<button class="chip-btn" type="button" id="scUndo">Undo</button>'+
-        '<button class="chip-btn" type="button" id="scClear">Hapus</button>'+
+    '<div class="q-text" id="pQText'+posNum+'"></div>'+
+    '<div class="hint-panel'+(state.hintShown[gIdx]?' show':'')+'" id="pHint'+posNum+'"><b>Kompas Petunjuk:</b> '+q.hint+'</div>'+
+    '<div class="scratch-wrap'+(state.scratchOpen?' open':'')+'" id="scWrap'+posNum+'">'+
+      '<div class="scratch-bar"><span>Kertas Buram Pos '+posNum+'</span><div class="scratch-tools">'+
+        '<button class="chip-btn" type="button" id="scGreen'+posNum+'">Tinta Hijau</button>'+
+        '<button class="chip-btn" type="button" id="scRed'+posNum+'">Tinta Merah</button>'+
+        '<button class="chip-btn" type="button" id="scUndo'+posNum+'">Undo</button>'+
+        '<button class="chip-btn" type="button" id="scClear'+posNum+'">Hapus</button>'+
       '</div></div>'+
-      '<canvas id="scratchCanvas"></canvas>'+
+      '<canvas class="scratch-canvas" id="scCanvas'+posNum+'"></canvas>'+
     '</div>'+
-    '<ul class="opts" id="optList"></ul>'+
-    '<div id="fbArea"></div>'+
+    '<ul class="opts" id="pOpts'+posNum+'"></ul>'+
+    '<div id="pFb'+posNum+'"></div>'+
     '<div class="q-foot">'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
-        '<button class="btn btn-outline btn-sm" type="button" id="hintBtn">Kompas Petunjuk</button>'+
-        '<button class="btn btn-outline btn-sm" type="button" id="scratchToggleBtn">'+(state.scratchOpen?'Tutup Kertas Buram':'Buka Kertas Buram')+'</button>'+
+        '<button class="btn btn-outline btn-sm" type="button" id="pHintBtn'+posNum+'">Kompas Petunjuk</button>'+
+        '<button class="btn btn-outline btn-sm" type="button" id="pScBtn'+posNum+'">'+(state.scratchOpen?'Tutup Kertas Buram':'Buka Kertas Buram')+'</button>'+
+        '<button class="btn btn-outline btn-sm" type="button" data-ps="'+posNum+'-m">&larr; Lihat Materi Pos '+posNum+'</button>'+
       '</div>'+
       '<span class="kbd-line">Keyboard: [A–E] pilih · [Enter] lanjut</span>'+
     '</div>';
 
-  $('#qText').textContent = q.q;
-  const ul = $('#optList');
+  $('#pQText'+posNum).textContent = q.q;
+
+  // Dots for this Pos (1..4)
+  const dots = $('#pDots'+posNum);
+  idxs.forEach((gi, li) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'q-dot'; b.textContent = li + 1;
+    const a = state.answers[gi];
+    if(a) b.classList.add(a.ok ? 'ok' : 'bad');
+    if(li === localI) b.classList.add('cur');
+    b.onclick = () => {
+      cue('tap'); state.posQi[posNum] = li; state.scratchStrokes = []; renderPosQuiz(posNum);
+    };
+    dots.appendChild(b);
+  });
+
+  // Options A..E
+  const ul = $('#pOpts'+posNum);
   q.o.forEach((txt, i) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'opt';
     b.innerHTML = '<span class="ltr">'+LET[i]+'</span><span class="ot"></span>';
     b.querySelector('.ot').textContent = txt;
-    b.onclick = () => pick(i);
+    b.onclick = () => pickPosAnswer(posNum, gIdx, i);
     li.appendChild(b); ul.appendChild(li);
   });
 
-  $('#hintBtn').onclick = () => {
-    state.hintShown = true; cue('tap');
-    $('#hintPanel').classList.add('show');
-    $('#hintBtn').disabled = true;
+  $('#pHintBtn'+posNum).onclick = () => {
+    state.hintShown[gIdx] = true; cue('tap');
+    $('#pHint'+posNum).classList.add('show');
+    $('#pHintBtn'+posNum).disabled = true;
   };
-  if(state.hintShown || ans) $('#hintBtn').disabled = true;
+  if(state.hintShown[gIdx] || ans) $('#pHintBtn'+posNum).disabled = true;
 
-  $('#scratchToggleBtn').onclick = () => {
+  $('#pScBtn'+posNum).onclick = () => {
     state.scratchOpen = !state.scratchOpen; cue('tap');
-    $('#scratchWrap').classList.toggle('open', state.scratchOpen);
-    $('#scratchToggleBtn').textContent = state.scratchOpen ? 'Tutup Kertas Buram' : 'Buka Kertas Buram';
-    if(state.scratchOpen) initScratchpad();
+    $('#scWrap'+posNum).classList.toggle('open', state.scratchOpen);
+    $('#pScBtn'+posNum).textContent = state.scratchOpen ? 'Tutup Kertas Buram' : 'Buka Kertas Buram';
+    if(state.scratchOpen) initScratchpad(posNum);
   };
-  if(state.scratchOpen) initScratchpad();
+  if(state.scratchOpen) initScratchpad(posNum);
 
-  drawDots();
-  if(ans) showFeedback(ans.pick, true);
+  if(ans) renderPosFeedback(posNum, gIdx, ans.pick, true);
 }
 
-function drawDots(){
-  const d = $('#qDots'); if(!d) return; d.innerHTML = '';
-  for(let i=0; i<Q.length; i++){
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'q-dot'; b.textContent = i + 1;
-    const a = state.answers[i];
-    if(a) b.classList.add(a.ok ? 'ok' : 'bad');
-    if(!state.quizDone && i === state.qi) b.classList.add('cur');
-    b.onclick = () => {
-      if(state.teacher || a || i <= state.answers.filter(Boolean).length){
-        cue('tap'); state.quizDone = false; state.qi = i; state.hintShown = false; state.scratchStrokes = []; renderQuiz();
-      }
-    };
-    d.appendChild(b);
-  }
-}
-
-function pick(i){
-  if(state.answers[state.qi]) return;
-  const ok = i === Q[state.qi].a;
-  state.answers[state.qi] = {pick: i, ok};
+function pickPosAnswer(posNum, gIdx, pickIdx){
+  if(state.answers[gIdx]) return;
+  const ok = pickIdx === Q[gIdx].a;
+  state.answers[gIdx] = {pick: pickIdx, ok};
   cue(ok ? 'ok' : 'bad');
-  renderRelics();
-  showFeedback(i, false);
+  updateNav();
+  renderPosFeedback(posNum, gIdx, pickIdx, false);
 }
 
-function showFeedback(pickIdx, restored){
-  const q = Q[state.qi], ok = pickIdx === q.a;
-  $$('#optList .opt').forEach((b, k) => {
+function renderPosFeedback(posNum, gIdx, pickIdx, restored){
+  const q = Q[gIdx], ok = pickIdx === q.a;
+  $$('#pOpts'+posNum+' .opt').forEach((b, k) => {
     b.disabled = true;
     if(k === q.a) b.classList.add('correct');
     else if(k === pickIdx) b.classList.add('wrong');
     else b.classList.add('dim');
   });
-  $('#hintBtn').disabled = true;
-  const last = state.qi === Q.length - 1;
-  $('#fbArea').innerHTML =
+  $('#pHintBtn'+posNum).disabled = true;
+
+  const idxs = posQIndices(posNum);
+  const nextUnsolvedLocal = idxs.findIndex(gi => !state.answers[gi]);
+  const allPosDone = nextUnsolvedLocal === -1;
+  const rInfo = RELICS[posNum - 1];
+  const btnText = allPosDone ? rInfo.nextLabel : 'Soal Berikutnya di Pos '+posNum+' →';
+
+  $('#pFb'+posNum).innerHTML =
     '<div class="fb-card '+(ok?'':'bad')+'">'+
-      '<div class="fb-head"><div class="fb-title">'+(ok?'Jalur Terbuka! Hitunganmu tepat.':'Jalur Keliru — Periksa Pembahasan')+'</div><span class="seal-tag">'+(ok?'TERBUKA':'ULANGI')+'</span></div>'+
+      '<div class="fb-head"><div class="fb-title">'+(ok?'Tepat! Langkah ekspedisimu benar.':'Belum Tepat — Periksa Pembahasan')+'</div><span class="seal-tag">'+(ok?'TERBUKA':'ULANGI')+'</span></div>'+
       '<div class="fb-body"><b>Jawaban benar: '+LET[q.a]+'.</b> '+q.e+'</div>'+
     '</div>'+
     '<div style="display:flex;justify-content:flex-end;margin-bottom:10px">'+
-      '<button class="btn btn-forest" type="button" id="nextQBtn">'+(last ? 'Buka Pintu Ruang Harta →' : 'Tantangan Berikutnya →')+'</button>'+
+      '<button class="btn btn-forest" type="button" id="pNextBtn'+posNum+'">'+btnText+'</button>'+
     '</div>';
-  $('#nextQBtn').onclick = advanceQ;
-  if(!restored) $('#nextQBtn').focus({preventScroll:true});
-  drawDots();
-  if(state.answers.filter(Boolean).length === Q.length){ state.quizDone = true; updateNav(); }
-}
 
-function advanceQ(){
-  cue('tap');
-  const prevZona = Q[state.qi].zona;
-  state.hintShown = false;
-  state.scratchStrokes = [];
-  if(state.qi < Q.length - 1){
-    state.qi++;
-    renderQuiz();
-    window.scrollTo({top:0, behavior:'smooth'});
-    if(zonaSolved(prevZona) === 4 && !state.relicSeen[prevZona]){
-      state.relicSeen[prevZona] = true;
-      showRelicUnlock(prevZona);
+  $('#pNextBtn'+posNum).onclick = () => {
+    cue('tap');
+    state.scratchStrokes = [];
+    if(allPosDone){
+      if(!state.relicSeen[posNum - 1]){
+        state.relicSeen[posNum - 1] = true;
+        showRelicUnlock(posNum);
+      }else{
+        goPos(rInfo.nextPos);
+      }
+    }else{
+      state.posQi[posNum] = nextUnsolvedLocal;
+      renderPosQuiz(posNum);
+      window.scrollTo({top:0, behavior:'smooth'});
     }
-  }else{
-    state.quizDone = true; updateNav(); renderQuiz(); window.scrollTo({top:0, behavior:'smooth'});
-    if(zonaSolved(2) === 4 && !state.relicSeen[2]){
-      state.relicSeen[2] = true;
-      showRelicUnlock(2);
+  };
+  if(!restored){
+    $('#pNextBtn'+posNum).focus({preventScroll:true});
+    if(allPosDone && !state.relicSeen[posNum - 1]){
+      state.relicSeen[posNum - 1] = true;
+      setTimeout(() => showRelicUnlock(posNum), 420);
     }
   }
 }
 
 document.addEventListener('keydown', e => {
-  if(state.cur !== 2 || state.quizDone || !$('#cover').classList.contains('gone') || $('#relicModal').classList.contains('open')) return;
+  if(!$('#cover').classList.contains('gone') || $('#relicModal').classList.contains('open')) return;
+  if(state.cur < 1 || state.cur > 3 || state.posPane[state.cur] !== 'q') return;
   if(e.target.matches('input,textarea,select')) return;
-  if(state.answers[state.qi]){
-    if(e.key === 'Enter'){ e.preventDefault(); advanceQ(); }
+  const posNum = state.cur;
+  const gIdx = posQIndices(posNum)[state.posQi[posNum]];
+  if(state.answers[gIdx]){
+    if(e.key === 'Enter'){
+      const btn = $('#pNextBtn'+posNum);
+      if(btn){ e.preventDefault(); btn.click(); }
+    }
     return;
   }
   const k = 'abcde'.indexOf(e.key.toLowerCase());
-  if(e.key.length === 1 && k > -1 && !e.ctrlKey && !e.metaKey) pick(k);
+  if(e.key.length === 1 && k > -1 && !e.ctrlKey && !e.metaKey) pickPosAnswer(posNum, gIdx, k);
 });
 
-/* ================= REFLECTION ================= */
+/* ================= POS 4: REFLEKSI ================= */
 function renderReflect(){
   const f = $('#refForm');
   let h = '';
   REF_QS.forEach((r, i) => {
     h += '<div class="rq"><h4><span>'+(i+1)+'.</span>'+r.t+'</h4>';
     if(r.part){
-      h += '<select id="rp'+i+'"><option value="">— Pilih bagian materi —</option>'+REF_PARTS.map(p=>'<option'+(state.parts[i]===p?' selected':'')+'>'+p+'</option>').join('')+'</select>';
+      h += '<select id="rp'+i+'"><option value="">— Pilih pos/materi —</option>'+REF_PARTS.map(p=>'<option'+(state.parts[i]===p?' selected':'')+'>'+p+'</option>').join('')+'</select>';
     }
     h += '<div class="scale">';
     for(let v=1; v<=5; v++){
@@ -1629,11 +1694,11 @@ function renderReflect(){
     }
     h += '</div></div>';
   });
-  h += '<div class="rq"><h4><span>6.</span>Catatan Jurnal Penjelajah</h4>'+
-    '<label style="font-size:12.5px;color:var(--muted)">Kesan belajarmu selama ekspedisi:</label><textarea id="rt1" maxlength="400" placeholder="Bagian mana yang paling membantumu paham?">'+state.notes.t1+'</textarea>'+
+  h += '<div class="rq"><h4><span>6.</span>Catatan Jurnal Ekspedisi</h4>'+
+    '<label style="font-size:12.5px;color:var(--muted)">Kesan belajar dengan sistem per-pos ini:</label><textarea id="rt1" maxlength="400" placeholder="Bagian mana yang paling membantumu paham?">'+state.notes.t1+'</textarea>'+
     '<label style="font-size:12.5px;color:var(--muted);display:block;margin-top:8px">Hal penting yang baru kamu ingat hari ini:</label><textarea id="rt3" maxlength="400" placeholder="Mis. Permutasi memperhatikan urutan, Kombinasi tidak...">'+state.notes.t3+'</textarea></div>'+
     '<div class="err-txt" id="refErr"></div>'+
-    '<div class="actions-bar"><span></span><button class="btn btn-brass" type="submit">Buka Ruang Harta &amp; Sertifikat &rarr;</button></div>';
+    '<div class="actions-bar"><span></span><button class="btn btn-brass" type="submit">Buka Pos 5 · Ruang Harta &amp; Sertifikat &rarr;</button></div>';
   f.innerHTML = h;
   f.onsubmit = e => {
     e.preventDefault();
@@ -1656,23 +1721,23 @@ function renderReflect(){
     state.reflectDone = true;
     cue('relic');
     updateNav();
-    go(4);
+    goPos(5);
   };
 }
 
-/* ================= FINALE & CARTOGRAPHER CERTIFICATE PNG ================= */
+/* ================= POS 5: RUANG HARTA & CERTIFICATE PNG ================= */
 function getRank(pct){
-  if(pct >= 90) return ['Grand Cartographer', 'Luar biasa! Kamu menaklukkan Candi Akar Rimba dan menguasai Faktorial, Pengisian Tempat, Permutasi, serta Kombinasi dengan sangat akurat.'];
-  if(pct >= 80) return ['Master Explorer', 'Navigasi matematikamu sangat kuat! Sedikit ketelitian lagi menuju penguasaan sempurna.'];
+  if(pct >= 90) return ['Grand Cartographer', 'Luar biasa! Kamu menaklukkan seluruh Pos Ekspedisi dan menguasai Faktorial, Pengisian Tempat, Permutasi, serta Kombinasi dengan sangat akurat.'];
+  if(pct >= 80) return ['Master Explorer', 'Navigasi matematikamu sangat kuat! Sedikit ketelitian lagi menuju nilai sempurna.'];
   if(pct >= 70) return ['Trail Navigator', 'Dasar Kaidah Pencacahan sudah mantap. Ulangi pembanding Permutasi vs Kombinasi agar makin tajam.'];
-  return ['Rookie Scout', 'Setiap penjelajah besar memulai dari peta pertama. Buka kembali Catatan Kartografer dan coba ekspedisi sekali lagi!'];
+  return ['Rookie Scout', 'Setiap penjelajah besar memulai dari peta pertama. Ulangi pos yang masih menantang dan coba lagi!'];
 }
 
 function renderResult(){
-  const okTotal = state.answers.filter(a => a && a.ok).length;
+  const okTotal = Object.values(state.answers).filter(a => a && a.ok).length;
   const pct = Math.round(okTotal / Q.length * 100);
   const [rank, desc] = getRank(pct);
-  const zOk = [0,1,2].map(z => Q.reduce((acc, q, i) => acc + (q.zona === z && state.answers[i] && state.answers[i].ok ? 1 : 0), 0));
+  const pOk = [1,2,3].map(p => posQIndices(p).filter(i => state.answers[i] && state.answers[i].ok).length);
   const vals = Object.values(state.scales);
   const avg = vals.length ? (vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1) : '0.0';
 
@@ -1690,13 +1755,13 @@ function renderResult(){
       '<div class="stat-box"><div class="sv">'+avg+'/5</div><div class="sl">Refleksi</div></div>'+
     '</div>'+
     '<div class="bab-grid">'+
-      '<div class="bab-cell"><span>Zona 1 · Faktorial &amp; Slot</span><b>'+zOk[0]+' / 4</b></div>'+
-      '<div class="bab-cell"><span>Zona 2 · Permutasi</span><b>'+zOk[1]+' / 4</b></div>'+
-      '<div class="bab-cell"><span>Zona 3 · Kombinasi</span><b>'+zOk[2]+' / 4</b></div>'+
+      '<div class="bab-cell"><span>Pos 1 · Faktorial &amp; Slot</span><b>'+pOk[0]+' / 4</b></div>'+
+      '<div class="bab-cell"><span>Pos 2 · Permutasi</span><b>'+pOk[1]+' / 4</b></div>'+
+      '<div class="bab-cell"><span>Pos 3 · Kombinasi</span><b>'+pOk[2]+' / 4</b></div>'+
     '</div>'+
     '<div class="actions-bar" style="justify-content:center">'+
       '<button class="btn btn-forest" type="button" id="dlCertBtn">Unduh Sertifikat Ekspedisi (PNG)</button>'+
-      '<button class="btn btn-outline" type="button" id="resetBtn">Ulangi Ekspedisi</button>'+
+      '<button class="btn btn-outline" type="button" id="resetBtn">Ulangi Ekspedisi dari Pos 0</button>'+
     '</div>';
 
   $('#dlCertBtn').onclick = downloadCertPNG;
@@ -1707,28 +1772,24 @@ function downloadCertPNG(){
   cue('relic');
   const c = document.createElement('canvas'); c.width = 960; c.height = 600;
   const x = c.getContext('2d'), W = c.width, H = c.height;
-  const okTotal = state.answers.filter(a => a && a.ok).length;
+  const okTotal = Object.values(state.answers).filter(a => a && a.ok).length;
   const pct = Math.round(okTotal / Q.length * 100);
   const [rank] = getRank(pct);
-  const zOk = [0,1,2].map(z => Q.reduce((acc, q, i) => acc + (q.zona === z && state.answers[i] && state.answers[i].ok ? 1 : 0), 0));
+  const pOk = [1,2,3].map(p => posQIndices(p).filter(i => state.answers[i] && state.answers[i].ok).length);
   const note = state.notes.t3 || 'Permutasi memperhatikan urutan, sedangkan Kombinasi tidak memperhatikan urutan.';
 
-  // Vintage Atlas Paper Backdrop
   x.fillStyle = '#f3ede0'; x.fillRect(0, 0, W, H);
-  // Subtle contour arcs
   x.strokeStyle = 'rgba(26,67,49,0.06)'; x.lineWidth = 1.4;
   for(let r=90; r<=300; r+=42){ x.beginPath(); x.arc(W-90, H-60, r, Math.PI, Math.PI*1.65); x.stroke(); }
   x.strokeStyle = '#1a4331'; x.lineWidth = 3; x.strokeRect(22, 22, W-44, H-44);
   x.strokeStyle = '#c68f32'; x.lineWidth = 1.4; x.strokeRect(32, 32, W-64, H-64);
 
-  // Emerald top banner
   x.fillStyle = '#1a4331'; x.fillRect(32, 32, W-64, 62);
   x.fillStyle = '#f3ede0'; x.font = '700 15px "IBM Plex Mono", monospace'; x.textAlign = 'left';
   x.fillText('EKSPEDISI KOMPAS EMAS  ·  SERTIFIKAT PENJELAJAH', 56, 69);
   x.textAlign = 'right'; x.fillStyle = '#e8dfcc';
   x.fillText('PELUANG: KAIDAH PENCACAHAN', W-56, 69);
 
-  // Brass Compass Emblem (left)
   x.save();
   x.beginPath(); x.arc(118, 190, 48, 0, Math.PI*2);
   x.fillStyle = '#1a4331'; x.fill(); x.strokeStyle = '#c68f32'; x.lineWidth = 3; x.stroke();
@@ -1736,7 +1797,6 @@ function downloadCertPNG(){
   x.fillStyle = '#f3ede0'; x.beginPath(); x.moveTo(118, 228); x.lineTo(126, 190); x.lineTo(118, 196); x.lineTo(110, 190); x.closePath(); x.fill();
   x.restore();
 
-  // Explorer Info
   x.textAlign = 'left';
   x.fillStyle = '#6d7870'; x.font = '600 12px "IBM Plex Mono", monospace';
   x.fillText('DIBERIKAN KEPADA PENJELAJAH', 194, 152);
@@ -1745,7 +1805,6 @@ function downloadCertPNG(){
   x.fillStyle = '#455049'; x.font = '500 16px "Plus Jakarta Sans", sans-serif';
   x.fillText('Kelas ' + state.kelas + '  ·  Gelar: ' + rank, 194, 224);
 
-  // Wax Seal Stamp (right)
   x.save();
   x.translate(W - 134, 186); x.rotate(-0.12);
   x.beginPath(); x.arc(0, 0, 50, 0, Math.PI*2);
@@ -1756,12 +1815,11 @@ function downloadCertPNG(){
   x.fillText('TUNTAS', 0, 14);
   x.restore();
 
-  // 4 Stat Boxes
   const stats = [
     ['NILAI AKHIR', pct + '%'],
     ['BENAR', okTotal + ' / 12'],
     ['SKOR', String(okTotal * 10)],
-    ['ZONA 1·2·3', zOk.join(' · ')]
+    ['POS 1·2·3', pOk.join(' · ')]
   ];
   stats.forEach((st, i) => {
     const bx = 56 + i * 216;
@@ -1774,7 +1832,6 @@ function downloadCertPNG(){
     x.fillText(st[0], bx + 99, 351);
   });
 
-  // Reflection Box
   x.fillStyle = '#fbf8f1'; x.strokeStyle = '#d5cab3';
   x.fillRect(56, 396, W - 112, 106); x.strokeRect(56, 396, W - 112, 106);
   x.fillStyle = '#a97524'; x.fillRect(56, 396, 5, 106);
@@ -1793,7 +1850,7 @@ function downloadCertPNG(){
   if(line.trim() && yy <= 488) x.fillText(line.trim(), W/2, yy);
 
   x.fillStyle = '#6d7870'; x.font = '500 11.5px "IBM Plex Mono", monospace';
-  x.fillText('Matematika SMA · Faktorial, Aturan Pengisian Tempat, Permutasi & Kombinasi  ·  ' + new Date().toLocaleDateString('id-ID'), W/2, 540);
+  x.fillText('Matematika SMA · Ekspedisi Per-Pos: Faktorial, Slot, Permutasi & Kombinasi  ·  ' + new Date().toLocaleDateString('id-ID'), W/2, 540);
 
   const a = document.createElement('a');
   a.download = 'Sertifikat-Ekspedisi-Kompas-Emas-' + state.name.replace(/\s+/g,'_') + '.png';
@@ -1805,9 +1862,10 @@ function downloadCertPNG(){
 function resetAll(){
   cue('tap');
   Object.assign(state, {
-    cur:0, tab:0, obj:[false,false,false,false,false], ex:[1,1,1], factN:5,
-    qi:0, answers:[], hintShown:false, scratchOpen:false, scratchStrokes:[],
-    relicSeen:[false,false,false], quizDone:false, reflectDone:false,
+    cur:0, pos0Cleared:false, obj:[false,false,false,false,false], ex:[1,1,1], factN:5,
+    posPane:{1:'m',2:'m',3:'m'}, posQi:{1:0,2:0,3:0},
+    answers:{}, hintShown:{}, scratchOpen:false, scratchStrokes:[],
+    relicSeen:[false,false,false], reflectDone:false,
     scales:{}, parts:{}, notes:{t1:'',t3:''}
   });
   $('#sR1').value=2; $('#sR2').value=3; $('#sR3').value=2;
@@ -1818,7 +1876,6 @@ function resetAll(){
   renderFactorialExplorer();
   renderPCComparator();
   renderHandshakeSim();
-  renderRelics();
   updateNav();
   $('#cover').classList.remove('gone');
   document.body.classList.add('cover-open');
@@ -1826,7 +1883,7 @@ function resetAll(){
 
 /* ================= INIT ================= */
 $('#avGuide0').innerHTML = explorerAvatar();
-$('#avGuide3').innerHTML = explorerAvatar();
+$('#avGuide4').innerHTML = explorerAvatar();
 buildNav();
 renderObjectives();
 renderExamples();
@@ -1834,7 +1891,6 @@ renderRouteSim();
 renderFactorialExplorer();
 renderPCComparator();
 renderHandshakeSim();
-renderRelics();
 updateNav();
 })();
 </script>
